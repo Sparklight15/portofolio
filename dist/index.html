@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Evi Fauziah — Portfolio</title>
+    <meta name="description" content="Hi, I’m Evi, an Informatics Engineering graduate open to opportunities in data, design, software development, and the wider world of information technology.">
+    <script>
+        (function() {
+            var t = null;
+            try {
+                t = localStorage.getItem('theme')
+            } catch (e) {}
+            if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.dataset.theme = t;
+        })()
+    </script>
+    <script>
+        /*
+         * Splash tampil sekali per sesi tab, hanya saat masuk ke halaman utama.
+         * - Kalau URL berisi hash halaman dalam (#projects, #about, #project-N), splash dilewati
+         *   dan transisi dimatikan sementara supaya halaman langsung muncul di posisi terakhir.
+         * - Tambahkan ?splash di URL untuk memaksa splash tampil (berguna saat develop).
+         */
+        (function() {
+            try {
+                var root = document.documentElement;
+                var deep = /^#(projects|about|project-\d+)$/.test(location.hash);
+                if (deep) root.classList.add('no-anim');
+
+                var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                var seen = null;
+                try {
+                    seen = sessionStorage.getItem('splashSeen');
+                } catch (e) {}
+                var force = location.search.indexOf('splash') > -1;
+
+                if (!reduce && !deep && (force || !seen)) root.classList.add('splash-on');
+            } catch (e) {}
+        })()
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500;1,600&family=Caveat:wght@600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css?v=1796663669">
+</head>
+
+<body>
+        
+    <div class="splash" aria-hidden="true"></div>
+    <div class="splash-star" aria-hidden="true"><svg class="star" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"
+    aria-hidden="true" focusable="false">
+    <path pathLength="1" d="M50 50 L50 10" />
+    <path pathLength="1" d="M50 50 L84.6 30" />
+    <path pathLength="1" d="M50 50 L84.6 70" />
+    <path pathLength="1" d="M50 50 L50 90" />
+    <path pathLength="1" d="M50 50 L15.4 70" />
+    <path pathLength="1" d="M50 50 L15.4 30" />
+</svg>
+</div>
+
+    <div class="vl l"></div>
+    <div class="vl r"></div>
+
+    <main id="home">
+        <div class="menuWrap">
+    <div class="hint"><span data-i18n="ui.hint">Click here</span><svg width="34" height="26"
+            viewBox="0 0 34 26" fill="none" style="stroke:var(--accent)" stroke-width="1.6" stroke-linecap="round">
+            <path d="M2 20C6 4 22 0 30 12" />
+            <path d="M24 12l6 1 1-7" />
+        </svg></div>
+    <button class="menuBtn" id="menuBtn" aria-expanded="false">☰ Menu</button>
+    <div class="menu" id="menu">
+        <div class="mh">
+            <div class="dots" id="dots"><i></i><i></i><i></i></div><button class="back" id="menuBack" hidden
+                aria-label="Back" data-i18n-aria="ui.back">‹</button><span id="mtitle"></span>
+        </div>
+        <div class="sheet" id="vMain">
+            <button class="item" data-go="projects"><svg viewBox="0 0 24 24">
+                    <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                </svg><span data-i18n="ui.project">Projects</span></button>
+            <button class="item" data-go="about"><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 21c0-4 3.5-7 8-7s8 3 8 7" />
+                </svg><span data-i18n="ui.about">About Me</span></button>
+            <button class="item" id="toContact"><svg viewBox="0 0 24 24">
+                    <path d="M21 3 3 10l7 3 3 7z" />
+                    <path d="m10 13 11-10" />
+                </svg><span data-i18n="ui.contact">Contact</span></button>
+            <div class="trow"><span data-i18n="ui.theme">Theme</span>
+                <div class="seg" id="theme"><button data-t="light" aria-label="Light mode">☀</button><button
+                        data-t="dark" aria-label="Dark mode">☾</button></div>
+            </div>
+            <div class="trow"><span data-i18n="ui.language">Language</span>
+                <div class="seg" id="lang"><a href="/lang/en"
+                        class="on" hreflang="en" aria-label="English">EN</a><a
+                        href="/lang/id" class="" hreflang="id"
+                        aria-label="Bahasa Indonesia">ID</a></div>
+            </div>
+        </div>
+        <div class="sheet" id="vContact" hidden style="background:none;padding:0">
+            <div class="grid" id="cgrid">
+                                    <a class="tile" href="https://www.linkedin.com/in/evi-fauziah" target="_blank" rel="noopener">
+                        <div class="mono">in</div><span
+                            data-i18n="contacts.0.label">LinkedIn</span>
+                    </a>
+                                    <a class="tile" href="https://github.com/Sparklight15" target="_blank" rel="noopener">
+                        <div class="mono">GH</div><span
+                            data-i18n="contacts.1.label">GitHub</span>
+                    </a>
+                                    <a class="tile" href="mailto:evifauziah2022@gmail.com" target="_blank" rel="noopener">
+                        <div class="mono">@</div><span
+                            data-i18n="contacts.2.label">Email</span>
+                    </a>
+                                    <a class="tile" href="/assets/CV.pdf" target="_blank" rel="noopener">
+                        <div class="mono">CV</div><span
+                            data-i18n="contacts.3.label">View CV</span>
+                    </a>
+                            </div>
+        </div>
+    </div>
+</div>
+
+        <h1 class="headline"><em>Lifelong</em> <span class="st"><svg class="star" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"
+    aria-hidden="true" focusable="false">
+    <path pathLength="1" d="M50 50 L50 10" />
+    <path pathLength="1" d="M50 50 L84.6 30" />
+    <path pathLength="1" d="M50 50 L84.6 70" />
+    <path pathLength="1" d="M50 50 L50 90" />
+    <path pathLength="1" d="M50 50 L15.4 70" />
+    <path pathLength="1" d="M50 50 L15.4 30" />
+</svg>
+</span> <span
+                class="g">Learner.</span></h1>
+        <p class="sub" data-i18n="profile.intro">Hi, I’m Evi, an Informatics Engineering graduate open to opportunities in data, design, software development, and the wider world of information technology.</p>
+
+        <div class="stackWrap">
+            <div class="stack open">
+                                                        <div class="ph">
+                                                    <img src="/assets/home/home-1.jpeg?v=1796557197" alt=""
+                                loading="lazy">
+                                            </div>
+                                                        <div class="ph">
+                                                    <img src="/assets/home/home-2.jpeg?v=1796557197" alt=""
+                                loading="lazy">
+                                            </div>
+                                                        <div class="ph">
+                                                    <img src="/assets/home/home-3.jpeg?v=1796557197" alt=""
+                                loading="lazy">
+                                            </div>
+                                                        <div class="ph">
+                                                    <img src="/assets/home/home-4.jpeg?v=1796557197" alt=""
+                                loading="lazy">
+                                            </div>
+                                <div class="fsh"></div>
+                <div class="front" role="button" tabindex="0" aria-label="Open projects"></div><svg class="fo"
+                    width="240" height="210" viewBox="0 0 240 210" aria-hidden="true">
+                    <path
+                        d="M14,0 H96 Q110,0 110,14 Q110,18 126,18 H214 Q240,18 240,44 V184 Q240,210 214,210 H26 Q0,210 0,184 V14 Q0,0 14,0 Z" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="lab" data-i18n="ui.worked_with">Learning and Growing With:</div>
+        <div class="marq">
+            <div class="track" id="track">
+                
+                                    <div class="grp" >
+                                                                                <a class="brand-item" title="RSUD Bandung Kiwari"
+                                 href="https://rsudbandungkiwari.or.id/" target="_blank" rel="noopener" aria-label="RSUD Bandung Kiwari"                                 >
+                                <span class="brand-logo" aria-hidden="true">
+                                                                                                                        <img class="logo-light"
+                                                src="/assets/about/rsud-bandung-kiwari.png?v=1796402345"
+                                                alt="RSUD Bandung Kiwari">
+                                                                                                                            <img class="logo-dark"
+                                                src="/assets/about/rsud-bandung-kiwari-white.png?v=1796402615"
+                                                alt="RSUD Bandung Kiwari">
+                                                                                                            </span>
+                                </a>
+                                                                                <a class="brand-item" title="Bangkit Academy Led by Google, GoTo, and Traveloka"
+                                 href="https://id.wikipedia.org/wiki/Bangkit_Academy" target="_blank" rel="noopener" aria-label="Bangkit Academy Led by Google, GoTo, and Traveloka"                                 >
+                                <span class="brand-logo" aria-hidden="true">
+                                                                                                                        <img class="logo-light"
+                                                src="/assets/about/bangkit-academy.png?v=1796402345"
+                                                alt="Bangkit Academy Led by Google, GoTo, and Traveloka">
+                                                                                                                            <img class="logo-dark"
+                                                src="/assets/about/bangkit-academy-white.png?v=1796402615"
+                                                alt="Bangkit Academy Led by Google, GoTo, and Traveloka">
+                                                                                                            </span>
+                                </a>
+                                                                                <a class="brand-item" title="Keluarga Paduan Angklung (KEPANG)"
+                                 href="https://www.instagram.com/kepang_utb/" target="_blank" rel="noopener" aria-label="Keluarga Paduan Angklung (KEPANG)"                                 >
+                                <span class="brand-logo" aria-hidden="true">
+                                                                                                                        <img class="logo-light"
+                                                src="/assets/about/kepang.png?v=1796402345"
+                                                alt="Keluarga Paduan Angklung (KEPANG)">
+                                                                                                                            <img class="logo-dark"
+                                                src="/assets/about/kepang-white.png?v=1796402615"
+                                                alt="Keluarga Paduan Angklung (KEPANG)">
+                                                                                                            </span>
+                                </a>
+                                                                                <a class="brand-item" title="Universitas Teknologi Bandung (UTB)"
+                                 href="https://utb-univ.id/" target="_blank" rel="noopener" aria-label="Universitas Teknologi Bandung (UTB)"                                 >
+                                <span class="brand-logo" aria-hidden="true">
+                                                                                                                        <img class="logo-light"
+                                                src="/assets/about/utb.png?v=1796402345"
+                                                alt="Universitas Teknologi Bandung (UTB)">
+                                                                                                                            <img class="logo-dark"
+                                                src="/assets/about/utb-white.png?v=1796402615"
+                                                alt="Universitas Teknologi Bandung (UTB)">
+                                                                                                            </span>
+                                </a>
+                                            </div>
+                                    <div class="grp"  aria-hidden="true" >
+                                                                                <a class="brand-item" title="RSUD Bandung Kiwari"
+                                 href="https://rsudbandungkiwari.or.id/" target="_blank" rel="noopener" aria-label="RSUD Bandung Kiwari"  tabindex="-1"                                 >
+                                <span class="brand-logo" aria-hidden="true">
+                                                                                                                        <img class="logo-light"
+                                                src="/assets/about/rsud-bandung-kiwari.png?v=1796402345"
+                                                alt="RSUD Bandung Kiwari">
+                                                                                                                            <img class="logo-dark"
+                                                src="/assets/about/rsud-bandung-kiwari-white.png?v=1796402615"
+                                                alt="RSUD Bandung Kiwari">
+                                                                                                            </span>
+                                </a>
+                                                                                <a class="brand-item" title="Bangkit Academy Led by Google, GoTo, and Traveloka"
+                                 href="https://id.wikipedia.org/wiki/Bangkit_Academy" target="_blank" rel="noopener" aria-label="Bangkit Academy Led by Google, GoTo, and Traveloka"  tabindex="-1"                                 >
+                                <span class="brand-logo" aria-hidden="true">
+                                                                                                                        <img class="logo-light"
+                                                src="/assets/about/bangkit-academy.png?v=1796402345"
+                                                alt="Bangkit Academy Led by Google, GoTo, and Traveloka">
+                                                                                                                            <img class="logo-dark"
+                                                src="/assets/about/bangkit-academy-white.png?v=1796402615"
+                                                alt="Bangkit Academy Led by Google, GoTo, and Traveloka">
+                                                                                                            </span>
+                                </a>
+                                                                                <a class="brand-item" title="Keluarga Paduan Angklung (KEPANG)"
+                                 href="https://www.instagram.com/kepang_utb/" target="_blank" rel="noopener" aria-label="Keluarga Paduan Angklung (KEPANG)"  tabindex="-1"                                 >
+                                <span class="brand-logo" aria-hidden="true">
+                                                                                                                        <img class="logo-light"
+                                                src="/assets/about/kepang.png?v=1796402345"
+                                                alt="Keluarga Paduan Angklung (KEPANG)">
+                                                                                                                            <img class="logo-dark"
+                                                src="/assets/about/kepang-white.png?v=1796402615"
+                                                alt="Keluarga Paduan Angklung (KEPANG)">
+                                                                                                            </span>
+                                </a>
+                                                                                <a class="brand-item" title="Universitas Teknologi Bandung (UTB)"
+                                 href="https://utb-univ.id/" target="_blank" rel="noopener" aria-label="Universitas Teknologi Bandung (UTB)"  tabindex="-1"                                 >
+                                <span class="brand-logo" aria-hidden="true">
+                                                                                                                        <img class="logo-light"
+                                                src="/assets/about/utb.png?v=1796402345"
+                                                alt="Universitas Teknologi Bandung (UTB)">
+                                                                                                                            <img class="logo-dark"
+                                                src="/assets/about/utb-white.png?v=1796402615"
+                                                alt="Universitas Teknologi Bandung (UTB)">
+                                                                                                            </span>
+                                </a>
+                                            </div>
+                                    <div class="grp"  aria-hidden="true" >
+                                                                                <a class="brand-item" title="RSUD Bandung Kiwari"
+                                 href="https://rsudbandungkiwari.or.id/" target="_blank" rel="noopener" aria-label="RSUD Bandung Kiwari"  tabindex="-1"                                 >
+                                <span class="brand-logo" aria-hidden="true">
+                                                                                                                        <img class="logo-light"
+                                                src="/assets/about/rsud-bandung-kiwari.png?v=1796402345"
+                                                alt="RSUD Bandung Kiwari">
+                                                                                                                            <img class="logo-dark"
+                                                src="/assets/about/rsud-bandung-kiwari-white.png?v=1796402615"
+                                                alt="RSUD Bandung Kiwari">
+                                                                                                            </span>
+                                </a>
+                                                                                <a class="brand-item" title="Bangkit Academy Led by Google, GoTo, and Traveloka"
+                                 href="https://id.wikipedia.org/wiki/Bangkit_Academy" target="_blank" rel="noopener" aria-label="Bangkit Academy Led by Google, GoTo, and Traveloka"  tabindex="-1"                                 >
+                                <span class="brand-logo" aria-hidden="true">
+                                                                                                                        <img class="logo-light"
+                                                src="/assets/about/bangkit-academy.png?v=1796402345"
+                                                alt="Bangkit Academy Led by Google, GoTo, and Traveloka">
+                                                                                                                            <img class="logo-dark"
+                                                src="/assets/about/bangkit-academy-white.png?v=1796402615"
+                                                alt="Bangkit Academy Led by Google, GoTo, and Traveloka">
+                                                                                                            </span>
+                                </a>
+                                                                                <a class="brand-item" title="Keluarga Paduan Angklung (KEPANG)"
+                                 href="https://www.instagram.com/kepang_utb/" target="_blank" rel="noopener" aria-label="Keluarga Paduan Angklung (KEPANG)"  tabindex="-1"                                 >
+                                <span class="brand-logo" aria-hidden="true">
+                                                                                                                        <img class="logo-light"
+                                                src="/assets/about/kepang.png?v=1796402345"
+                                                alt="Keluarga Paduan Angklung (KEPANG)">
+                                                                                                                            <img class="logo-dark"
+                                                src="/assets/about/kepang-white.png?v=1796402615"
+                                                alt="Keluarga Paduan Angklung (KEPANG)">
+                                                                                                            </span>
+                                </a>
+                                                                                <a class="brand-item" title="Universitas Teknologi Bandung (UTB)"
+                                 href="https://utb-univ.id/" target="_blank" rel="noopener" aria-label="Universitas Teknologi Bandung (UTB)"  tabindex="-1"                                 >
+                                <span class="brand-logo" aria-hidden="true">
+                                                                                                                        <img class="logo-light"
+                                                src="/assets/about/utb.png?v=1796402345"
+                                                alt="Universitas Teknologi Bandung (UTB)">
+                                                                                                                            <img class="logo-dark"
+                                                src="/assets/about/utb-white.png?v=1796402615"
+                                                alt="Universitas Teknologi Bandung (UTB)">
+                                                                                                            </span>
+                                </a>
+                                            </div>
+                                    <div class="grp"  aria-hidden="true" >
+                                                                                <a class="brand-item" title="RSUD Bandung Kiwari"
+                                 href="https://rsudbandungkiwari.or.id/" target="_blank" rel="noopener" aria-label="RSUD Bandung Kiwari"  tabindex="-1"                                 >
+                                <span class="brand-logo" aria-hidden="true">
+                                                                                                                        <img class="logo-light"
+                                                src="/assets/about/rsud-bandung-kiwari.png?v=1796402345"
+                                                alt="RSUD Bandung Kiwari">
+                                                                                                                            <img class="logo-dark"
+                                                src="/assets/about/rsud-bandung-kiwari-white.png?v=1796402615"
+                                                alt="RSUD Bandung Kiwari">
+                                                                                                            </span>
+                                </a>
+                                                                                <a class="brand-item" title="Bangkit Academy Led by Google, GoTo, and Traveloka"
+                                 href="https://id.wikipedia.org/wiki/Bangkit_Academy" target="_blank" rel="noopener" aria-label="Bangkit Academy Led by Google, GoTo, and Traveloka"  tabindex="-1"                                 >
+                                <span class="brand-logo" aria-hidden="true">
+                                                                                                                        <img class="logo-light"
+                                                src="/assets/about/bangkit-academy.png?v=1796402345"
+                                                alt="Bangkit Academy Led by Google, GoTo, and Traveloka">
+                                                                                                                            <img class="logo-dark"
+                                                src="/assets/about/bangkit-academy-white.png?v=1796402615"
+                                                alt="Bangkit Academy Led by Google, GoTo, and Traveloka">
+                                                                                                            </span>
+                                </a>
+                                                                                <a class="brand-item" title="Keluarga Paduan Angklung (KEPANG)"
+                                 href="https://www.instagram.com/kepang_utb/" target="_blank" rel="noopener" aria-label="Keluarga Paduan Angklung (KEPANG)"  tabindex="-1"                                 >
+                                <span class="brand-logo" aria-hidden="true">
+                                                                                                                        <img class="logo-light"
+                                                src="/assets/about/kepang.png?v=1796402345"
+                                                alt="Keluarga Paduan Angklung (KEPANG)">
+                                                                                                                            <img class="logo-dark"
+                                                src="/assets/about/kepang-white.png?v=1796402615"
+                                                alt="Keluarga Paduan Angklung (KEPANG)">
+                                                                                                            </span>
+                                </a>
+                                                                                <a class="brand-item" title="Universitas Teknologi Bandung (UTB)"
+                                 href="https://utb-univ.id/" target="_blank" rel="noopener" aria-label="Universitas Teknologi Bandung (UTB)"  tabindex="-1"                                 >
+                                <span class="brand-logo" aria-hidden="true">
+                                                                                                                        <img class="logo-light"
+                                                src="/assets/about/utb.png?v=1796402345"
+                                                alt="Universitas Teknologi Bandung (UTB)">
+                                                                                                                            <img class="logo-dark"
+                                                src="/assets/about/utb-white.png?v=1796402615"
+                                                alt="Universitas Teknologi Bandung (UTB)">
+                                                                                                            </span>
+                                </a>
+                                            </div>
+                            </div>
+        </div>
+
+        <div class="loc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8">
+                <path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z" />
+                <circle cx="12" cy="10" r="2.5" />
+            </svg><b>Bandung</b><span>/ Indonesia</span></div>
+    </main>
+
+    <section class="ov" id="projects" aria-label="Projects">
+    <div class="filters" id="filters">
+        <button class="on" data-f="all" data-i18n="ui.all">All</button><button data-f="web"
+            data-i18n="ui.website">Website</button><button data-f="uiux"
+            data-i18n="ui.uiux">UI/UX</button><button data-f="tool"
+            data-i18n="ui.tools">Tools</button><button class="x" data-close
+            aria-label="Back" data-i18n-aria="ui.back">‹ <span
+                data-i18n="ui.back">Back</span></button>
+    </div>
+    <div class="masonry" id="masonry">
+                                                    <div class="pc " data-c="uiux"
+                    data-open-project="0" role="button" tabindex="0" style="aspect-ratio:4/3;background:url(/assets/projects/thumb-redesain.jpeg) center/cover;color:#fff">
+                                        <span class="tg">UI/UX</span>
+                                    </div>
+                                                                <div class="pc has-video" data-c="web"
+                    data-open-project="1" role="button" tabindex="0" style="aspect-ratio:4/5;background:linear-gradient(160deg,#B592FF,#6D3FD6);color:#fff">
+                                            
+                        <video class="pc-vid" src="/assets/projects/thumb-jobtracker.mp4" loop muted playsinline
+                            preload="metadata"></video>
+                                        <span class="tg">Website</span>
+                                    </div>
+                                                                <div class="pc tool has-img" data-c="tool" style="aspect-ratio:1/1;background:url(/assets/projects/thumb-figma.jpeg) center/cover;color:#fff"
+                    hidden></div>
+                                                                <div class="pc tool has-img" data-c="tool" style="aspect-ratio:5/4;background:url(/assets/projects/thumb-laragon.jpeg) center/cover;color:#fff"
+                    hidden></div>
+                                                                <div class="pc tool has-img" data-c="tool" style="aspect-ratio:1/1;background:url(/assets/projects/thumb-sql.jpeg) center/cover;color:#fff"
+                    hidden></div>
+                                                                <div class="pc tool has-img" data-c="tool" style="aspect-ratio:5/4;background:url(/assets/projects/thumb-php.jpeg) center/cover;color:#fff"
+                    hidden></div>
+                                                                <div class="pc tool has-img" data-c="tool" style="aspect-ratio:1/1;background:url(/assets/projects/thumb-vscode.jpeg) center/cover;color:#fff"
+                    hidden></div>
+                        </div>
+</section>
+
+<!-- Glass Bento Project Detail Modal -->
+<div class="pd-backdrop" id="projectModal" aria-hidden="true">
+    <div class="pd-bg-mesh" aria-hidden="true"></div>
+    <div class="pd-shade" aria-hidden="true"></div>
+
+    <button type="button" class="pd-ic pd-arrow pd-prev" id="pdProjPrev" aria-label="Previous project">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12.5 4l-6 6 6 6" />
+        </svg>
+    </button>
+    <button type="button" class="pd-ic pd-arrow pd-next" id="pdProjNext" aria-label="Next project">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7.5 4l6 6-6 6" />
+        </svg>
+    </button>
+
+    <div class="pd-stage">
+        <main class="pd-popup" role="dialog" aria-modal="true" aria-labelledby="pdTitle">
+            <section class="pd-info">
+                <div class="pd-top">
+                    <nav class="pd-nav" aria-label="Project actions">
+                        <button class="pd-pill pd-close" id="pdClose" type="button">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M9 2L4 7l5 5" />
+                            </svg>
+                            <span id="pdBackLabel">Kembali</span>
+                        </button>
+                        <a class="pd-pill pd-primary" id="pdOpenLink" href="#" target="_blank" rel="noopener">Buka
+                            project</a>
+                    </nav>
+                    <h1 class="pd-title" id="pdTitle"></h1>
+                </div>
+
+                <div class="pd-bottom" id="pdBottom"></div>
+            </section>
+
+            <section class="pd-gallery" aria-label="Project gallery">
+                <div class="pd-scroll">
+                    <div class="pd-bento" id="pdBento"></div>
+                </div>
+                <div class="pd-bar">
+                    <span id="pdCount"></span>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+    <section class="ov" id="about" aria-label="About me">
+    <div class="vl l"></div>
+    <div class="vl r"></div>
+    <nav class="filters" aria-label="About navigation">
+        <button data-close>‹ <span data-i18n="ui.back">Back</span></button>
+        <a class="on" href="/assets/CV.pdf" target="_blank" rel="noopener"
+            data-i18n="ui.download_cv">View CV</a>
+    </nav>
+    <div class="wrap">
+        <div class="story">
+                            <p data-i18n-html="story.0">Hi, I’m <span class="i">Evi Fauziah</span>, a recent <span class="k">Informatics Engineering</span> graduate from <span class="k">Universitas Teknologi Bandung</span>.</p>
+                            <p data-i18n-html="story.1">I’m interested in <span class="k">data, design</span>, and how technology can make everyday work easier.</p>
+                            <p data-i18n-html="story.2">I graduated <span class="i">cum laude</span> with a <span class="k">3.87 GPA</span> and was honored as <span class="k">Best Graduate</span> of the <span class="k">Informatics Engineering program in the Faculty of Creative Industries</span>.</p>
+                            <p data-i18n-html="story.3">Alongside my studies, I joined <span class="k">Bangkit Academy</span>, a program led by <span class="k">Google, GoTo, Tokopedia, and Traveloka</span>, where I focused on the Machine.</p>
+                            <p data-i18n-html="story.4">Outside of class, I was active in <span class="k">Keluarga Paduan Angklung (KEPANG)</span>, a campus arts organization, where I worked as <span class="k">secretary</span> and later as <span class="k">president</span>.</p>
+                            <p data-i18n-html="story.5">Right now, I’m open to opportunities in <span class="k">data analysis, data mining, administration, and software development</span>. <span class="h">Still Learning, Always</span></p>
+                    </div>
+
+                                <div class="sec">
+                <h3 data-i18n="sections.0.heading">Experience</h3>
+                                                        <div class="row"                                                  data-photos="/assets/about/rsud-1.jpg,/assets/about/rsud-2.jpg" >
+                        <time
+                            data-i18n="sections.0.entries.0.time">Oct 2025</time>
+                        <div><b
+                                data-i18n="sections.0.entries.0.title">UI/UX Designer · RSUD Bandung Kiwari</b><em
+                                data-i18n="sections.0.entries.0.desc">Created a redesign concept for the hospital’s online registration page and service schedule, with light and dark modes and responsive layouts for desktop, iPad, and mobile.</em>
+                        </div>
+                    </div>
+                                                        <div class="row"  data-ratio="16/9"                                                  data-photos="/assets/about/bangkit-1.jpg,/assets/about/bangkit-2.png" >
+                        <time
+                            data-i18n="sections.0.entries.1.time">Sep – Dec 2024</time>
+                        <div><b
+                                data-i18n="sections.0.entries.1.title">Machine Learning · Bangkit Academy 2024 (MSIB)</b><em
+                                data-i18n="sections.0.entries.1.desc">Completed an intensive program led by Google, GoTo, and Traveloka, focusing on Machine Learning. Earned Full Graduate status with an average score of 85.30 (Grade A).</em>
+                        </div>
+                    </div>
+                                                        <div class="row"  data-ratio="natural"                                                  data-photos="/assets/about/kepang-ketua-1.jpg,/assets/about/kepang-2.jpg" >
+                        <time
+                            data-i18n="sections.0.entries.2.time">2024</time>
+                        <div><b
+                                data-i18n="sections.0.entries.2.title">President · KEPANG (Student Activity Unit)</b><em
+                                data-i18n="sections.0.entries.2.desc">Led all KEPANG activities for the 2024 period, including planning and overseeing work programs, running regular rehearsals, preparing performances on campus and for external invitations, mentoring members, and serving as the main contact for outside parties.</em>
+                        </div>
+                    </div>
+                                                        <div class="row"  data-ratio="sekretaris"                                                  data-photos="/assets/about/kepang-sekretaris-1.jpg,/assets/about/kepang-sekretaris-2.jpg" >
+                        <time
+                            data-i18n="sections.0.entries.3.time">2023</time>
+                        <div><b
+                                data-i18n="sections.0.entries.3.title">Secretary · KEPANG (Student Activity Unit)</b><em
+                                data-i18n="sections.0.entries.3.desc">Managed KEPANG’s administration for the 2023 period, including writing event proposals and reports and handling internal and external correspondence.</em>
+                        </div>
+                    </div>
+                            </div>
+                                <div class="sec">
+                <h3 data-i18n="sections.1.heading">Education</h3>
+                                                        <div class="row"  data-ratio="natural"                                                  data-photos="/assets/about/kampus-2.jpg" >
+                        <time
+                            data-i18n="sections.1.entries.0.time">2022 – 2026</time>
+                        <div><b
+                                data-i18n="sections.1.entries.0.title">Universitas Teknologi Bandung</b><em
+                                data-i18n="sections.1.entries.0.desc">Bachelor of Computer Science (S.Kom.) in Informatics Engineering, GPA 3.87/4.00, with a concentration in Creative Information Development (CID).</em>
+                        </div>
+                    </div>
+                                                        <div class="row"  data-ratio="sman"                                                  data-photos="/assets/about/SMA.jpg" >
+                        <time
+                            data-i18n="sections.1.entries.1.time">2019 – 2022</time>
+                        <div><b
+                                data-i18n="sections.1.entries.1.title">SMAN 1 Ciawi, Tasikmalaya</b><em
+                                data-i18n="sections.1.entries.1.desc">Science major, with an average score of 91.17/100.</em>
+                        </div>
+                    </div>
+                            </div>
+                                <div class="sec">
+                <h3 data-i18n="sections.2.heading">Certifications</h3>
+                                                        <div class="row"  data-ratio="natural"                                                  data-photos="/assets/about/sertifikat-android-1.png" >
+                        <time
+                            data-i18n="sections.2.entries.0.time">2026</time>
+                        <div><b
+                                data-i18n="sections.2.entries.0.title">Android Development Associate</b><em
+                                data-i18n="sections.2.entries.0.desc">Logical Operations</em>
+                        </div>
+                    </div>
+                                                        <div class="row"  data-ratio="natural"                                                  data-photos="/assets/about/sertifikat-prime-1.png" >
+                        <time
+                            data-i18n="sections.2.entries.1.time">2026</time>
+                        <div><b
+                                data-i18n="sections.2.entries.1.title">Project Integration Methodology of Excellence (PRIME)</b><em
+                                data-i18n="sections.2.entries.1.desc">Logical Operations</em>
+                        </div>
+                    </div>
+                                                        <div class="row"  data-ratio="natural"                                                  data-photos="/assets/about/sertifikat-toefl-1.png" >
+                        <time
+                            data-i18n="sections.2.entries.2.time">2026</time>
+                        <div><b
+                                data-i18n="sections.2.entries.2.title">TOEFL</b><em
+                                data-i18n="sections.2.entries.2.desc">Yayasan Bianglala Prima Edukasi</em>
+                        </div>
+                    </div>
+                            </div>
+                                <div class="sec">
+                <h3 data-i18n="sections.3.heading">Achievements</h3>
+                                                        <div class="row"                          data-cert-wide="1"                          data-photos="/assets/about/lulusan-terbaik-1.png,/assets/about/utb-1.jpg,/assets/about/Certificate-Wisudawan-Terbaik.jpg" >
+                        <time
+                            data-i18n="sections.3.entries.0.time">2026</time>
+                        <div><b
+                                data-i18n="sections.3.entries.0.title">Best Graduate, S1 Informatics Engineering</b><em
+                                data-i18n="sections.3.entries.0.desc">Assessed based on GPA, length of study, academic and organizational involvement, ethics, and final project.</em>
+                        </div>
+                    </div>
+                                                        <div class="row"                                                  data-photos="/assets/about/cumlaude-1.png" >
+                        <time
+                            data-i18n="sections.3.entries.1.time">2026</time>
+                        <div><b
+                                data-i18n="sections.3.entries.1.title">Cum Laude Graduate</b><em
+                                data-i18n="sections.3.entries.1.desc">Awarded for a GPA of 3.87/4.00.</em>
+                        </div>
+                    </div>
+                                                        <div class="row"  data-ratio="bangkit-ach"                                                  data-photos="/assets/about/bangkit-certificate.jpg,/assets/about/bangkit-transcript.jpg" >
+                        <time
+                            data-i18n="sections.3.entries.2.time">2025</time>
+                        <div><b
+                                data-i18n="sections.3.entries.2.title">Bangkit Academy Full Graduate (Grade A)</b><em
+                                data-i18n="sections.3.entries.2.desc">Completed Bangkit 2024 Batch 2 focusing on Machine Learning as a Full Graduate, with an average score of 85.30 (Grade A).</em>
+                        </div>
+                    </div>
+                            </div>
+        
+    </div>
+</section>
+            <script id="i18n-data" type="application/json">{"en":{"ui":{"menu":"Menu","hint":"Click here","project":"Projects","about":"About Me","contact":"Contact","theme":"Theme","language":"Language","worked_with":"Learning and Growing With:","all":"All","website":"Website","uiux":"UI\/UX","ml":"Machine Learning","tools":"Tools","back":"Back","all_projects":"All Projects","download_cv":"View CV","description":"Description","problem":"Problem","solution":"Solution","result":"Result","client_label":"Client","tools_label":"Tools","links_label":"Links","screens_label":"Gallery","watch_demo":"Watch the demo!","video_placeholder":"Demo video \u2014 16:9","next_project":"next project"},"profile":{"name":"Evi Fauziah","title":"Evi Fauziah \u2014 Portfolio","intro":"Hi, I\u2019m Evi, an Informatics Engineering graduate open to opportunities in data, design, software development, and the wider world of information technology.","city":"Bandung","country":"Indonesia","cv":"assets\/CV.pdf"},"contacts":[{"label":"LinkedIn","url":"https:\/\/www.linkedin.com\/in\/evi-fauziah","mono":"in"},{"label":"GitHub","url":"https:\/\/github.com\/Sparklight15","mono":"GH"},{"label":"Email","url":"mailto:evifauziah2022@gmail.com","mono":"@"},{"label":"View CV","url":null,"mono":"CV"}],"brands":[{"name":"RSUD Bandung Kiwari","logo":"assets\/about\/rsud-bandung-kiwari.png","logo_dark":"assets\/about\/rsud-bandung-kiwari-white.png","abbr":"RS","url":"https:\/\/rsudbandungkiwari.or.id\/"},{"name":"Bangkit Academy Led by Google, GoTo, and Traveloka","logo":"assets\/about\/bangkit-academy.png","logo_dark":"assets\/about\/bangkit-academy-white.png","abbr":"B","url":"https:\/\/id.wikipedia.org\/wiki\/Bangkit_Academy"},{"name":"Keluarga Paduan Angklung (KEPANG)","logo":"assets\/about\/kepang.png","logo_dark":"assets\/about\/kepang-white.png","abbr":"KP","url":"https:\/\/www.instagram.com\/kepang_utb\/"},{"name":"Universitas Teknologi Bandung (UTB)","logo":"assets\/about\/utb.png","logo_dark":"assets\/about\/utb-white.png","abbr":"UTB","url":"https:\/\/utb-univ.id\/"}],"projects":[{"index":0,"cat":"uiux","title":"Redesain * UIUX Design","sub":"Redesign concept for the RSUD Bandung Kiwari online registration page and service schedule with light and dark modes as well as responsive layouts for desktop, iPad, and mobile.","place_label":"Place","client":"RSUD Bandung Kiwari","time":"October 2025","year":"Oct 2025","role":"UI\/UX Designer","ratio":"4\/3","grad":0,"tag":"UI\/UX","image":"assets\/projects\/thumb-redesain.jpeg","figma_url":"https:\/\/www.figma.com","url":"https:\/\/www.figma.com","video":null,"hide_video":true,"tools":["Figma"],"links":[{"label":"Project Link","url":"https:\/\/drive.google.com\/file\/d\/15VT3jKdpfe5GK3xjwFtKhiqKbbvCG5We\/view?usp=drive_link"}],"screens":[{"image":"assets\/projects\/redesain\/Beranda - Pallete 1 Light Mode - Ipad View.png","caption":"Home \u00b7 iPad"},{"image":"assets\/projects\/redesain\/Calendar - Pallete 1 Dark Mode - Dekstop View.png","caption":"Calendar \u00b7 Desktop"},{"image":"assets\/projects\/redesain\/Calendar - Pallete 1 Dark Mode - Ipad View.png","caption":"Calendar \u00b7 iPad"},{"image":"assets\/projects\/redesain\/Calendar - Pallete 1 Light Mode - Dekstop View.png","caption":"Calendar \u00b7 Light Desktop"},{"image":"assets\/projects\/redesain\/Calendar - Pallete 1 Light Mode - Ipad View.png","caption":"Calendar \u00b7 Light iPad"},{"image":"assets\/projects\/redesain\/Jadwal Dokter - Pallete A  Dark Mode - Dekstop View.png","caption":"Doctor Schedule \u00b7 Dark Desktop"},{"image":"assets\/projects\/redesain\/Jadwal Dokter - Pallete A  Light Mode - Dekstop View.png","caption":"Doctor Schedule \u00b7 Light Desktop"},{"image":"assets\/projects\/redesain\/Jadwal Dokter - Pallete A Dark Mode - Mobile View.png","caption":"Doctor Schedule \u00b7 Dark Mobile"},{"image":"assets\/projects\/redesain\/Jadwal Dokter - Pallete A Light Mode - Mobile View.png","caption":"Doctor Schedule \u00b7 Light Mobile"},{"image":"assets\/projects\/redesain\/SideBar - Pallete A Light Mode - Mobile  View.png","caption":"Sidebar \u00b7 Mobile"}]},{"index":1,"cat":"web","title":"Jobtracker * Website","sub":"Helps job seekers track active applications in one place without manually copying data into spreadsheets.","place_label":"Project","client":"Personal Productivity Application","time":"October \u2013 December 2026","year":"2026","role":"Full stack Developer","ratio":"4\/5","grad":2,"tag":"Website","image":"assets\/projects\/thumb-jobtracker.mp4","figma_url":null,"url":null,"video":"assets\/projects\/jobtracker\/jobtacker-showcase.mp4","hide_video":false,"tools":["Tailwind CSS","Vite","JavaScript","Google Fonts","PHP","Laravel","Laragon","VS Code","MySQL"],"links":[{"label":"Project Link","url":"https:\/\/github.com\/Sparklight15\/jobtracker"}],"screens":[{"image":"assets\/projects\/jobtracker\/jobtacker-showcase.mp4","caption":"Showcase Video"},{"image":"assets\/projects\/jobtracker\/dashboard-1.png","caption":"Dashboard 1"},{"image":"assets\/projects\/jobtracker\/dashboard-2.png","caption":"Dashboard 2"},{"image":"assets\/projects\/jobtracker\/dashboard-3.png","caption":"Dashboard 3"},{"image":"assets\/projects\/jobtracker\/dashboard-4.png","caption":"Dashboard 4"},{"image":"assets\/projects\/jobtracker\/dashboard-5.png","caption":"Dashboard 5"},{"image":"assets\/projects\/jobtracker\/kanban-1.png","caption":"Kanban 1"},{"image":"assets\/projects\/jobtracker\/kanban-2.png","caption":"Kanban 2"},{"image":"assets\/projects\/jobtracker\/login.png","caption":"Login"},{"image":"assets\/projects\/jobtracker\/masterdata-1.png","caption":"Master Data 1"},{"image":"assets\/projects\/jobtracker\/masterdata-2.png","caption":"Master Data 2"}]}],"cards":[{"type":"project","index":0,"cat":"uiux","title":"Redesain * UIUX Design","sub":"Redesign concept for the RSUD Bandung Kiwari online registration page and service schedule with light and dark modes as well as responsive layouts for desktop, iPad, and mobile.","place_label":"Place","client":"RSUD Bandung Kiwari","time":"October 2025","year":"Oct 2025","role":"UI\/UX Designer","ratio":"4\/3","grad":0,"tag":"UI\/UX","image":"assets\/projects\/thumb-redesain.jpeg","figma_url":"https:\/\/www.figma.com","url":"https:\/\/www.figma.com","video":null,"hide_video":true,"tools":["Figma"],"links":[{"label":"Project Link","url":"https:\/\/drive.google.com\/file\/d\/15VT3jKdpfe5GK3xjwFtKhiqKbbvCG5We\/view?usp=drive_link"}],"screens":[{"image":"assets\/projects\/redesain\/Beranda - Pallete 1 Light Mode - Ipad View.png","caption":"Home \u00b7 iPad"},{"image":"assets\/projects\/redesain\/Calendar - Pallete 1 Dark Mode - Dekstop View.png","caption":"Calendar \u00b7 Desktop"},{"image":"assets\/projects\/redesain\/Calendar - Pallete 1 Dark Mode - Ipad View.png","caption":"Calendar \u00b7 iPad"},{"image":"assets\/projects\/redesain\/Calendar - Pallete 1 Light Mode - Dekstop View.png","caption":"Calendar \u00b7 Light Desktop"},{"image":"assets\/projects\/redesain\/Calendar - Pallete 1 Light Mode - Ipad View.png","caption":"Calendar \u00b7 Light iPad"},{"image":"assets\/projects\/redesain\/Jadwal Dokter - Pallete A  Dark Mode - Dekstop View.png","caption":"Doctor Schedule \u00b7 Dark Desktop"},{"image":"assets\/projects\/redesain\/Jadwal Dokter - Pallete A  Light Mode - Dekstop View.png","caption":"Doctor Schedule \u00b7 Light Desktop"},{"image":"assets\/projects\/redesain\/Jadwal Dokter - Pallete A Dark Mode - Mobile View.png","caption":"Doctor Schedule \u00b7 Dark Mobile"},{"image":"assets\/projects\/redesain\/Jadwal Dokter - Pallete A Light Mode - Mobile View.png","caption":"Doctor Schedule \u00b7 Light Mobile"},{"image":"assets\/projects\/redesain\/SideBar - Pallete A Light Mode - Mobile  View.png","caption":"Sidebar \u00b7 Mobile"}]},{"type":"project","index":1,"cat":"web","title":"Jobtracker * Website","sub":"Helps job seekers track active applications in one place without manually copying data into spreadsheets.","place_label":"Project","client":"Personal Productivity Application","time":"October \u2013 December 2026","year":"2026","role":"Full stack Developer","ratio":"4\/5","grad":2,"tag":"Website","image":"assets\/projects\/thumb-jobtracker.mp4","figma_url":null,"url":null,"video":"assets\/projects\/jobtracker\/jobtacker-showcase.mp4","hide_video":false,"tools":["Tailwind CSS","Vite","JavaScript","Google Fonts","PHP","Laravel","Laragon","VS Code","MySQL"],"links":[{"label":"Project Link","url":"https:\/\/github.com\/Sparklight15\/jobtracker"}],"screens":[{"image":"assets\/projects\/jobtracker\/jobtacker-showcase.mp4","caption":"Showcase Video"},{"image":"assets\/projects\/jobtracker\/dashboard-1.png","caption":"Dashboard 1"},{"image":"assets\/projects\/jobtracker\/dashboard-2.png","caption":"Dashboard 2"},{"image":"assets\/projects\/jobtracker\/dashboard-3.png","caption":"Dashboard 3"},{"image":"assets\/projects\/jobtracker\/dashboard-4.png","caption":"Dashboard 4"},{"image":"assets\/projects\/jobtracker\/dashboard-5.png","caption":"Dashboard 5"},{"image":"assets\/projects\/jobtracker\/kanban-1.png","caption":"Kanban 1"},{"image":"assets\/projects\/jobtracker\/kanban-2.png","caption":"Kanban 2"},{"image":"assets\/projects\/jobtracker\/login.png","caption":"Login"},{"image":"assets\/projects\/jobtracker\/masterdata-1.png","caption":"Master Data 1"},{"image":"assets\/projects\/jobtracker\/masterdata-2.png","caption":"Master Data 2"}]},{"type":"tool","title":"Figma","sub":"RSUD redesign, light \u0026 dark","image":"assets\/projects\/thumb-figma.jpeg","ratio":"1\/1"},{"type":"tool","title":"Laragon","sub":"Local web development environment","image":"assets\/projects\/thumb-laragon.jpeg","ratio":"5\/4"},{"type":"tool","title":"SQL","sub":"Database querying","image":"assets\/projects\/thumb-sql.jpeg","ratio":"1\/1"},{"type":"tool","title":"PHP","sub":"Web development","image":"assets\/projects\/thumb-php.jpeg","ratio":"5\/4"},{"type":"tool","title":"VS Code","sub":"Code editor \u0026 workflow","image":"assets\/projects\/thumb-vscode.jpeg","ratio":"1\/1"}],"story":["Hi, I\u2019m \u003Cspan class=\u0022i\u0022\u003EEvi Fauziah\u003C\/span\u003E, a recent \u003Cspan class=\u0022k\u0022\u003EInformatics Engineering\u003C\/span\u003E graduate from \u003Cspan class=\u0022k\u0022\u003EUniversitas Teknologi Bandung\u003C\/span\u003E.","I\u2019m interested in \u003Cspan class=\u0022k\u0022\u003Edata, design\u003C\/span\u003E, and how technology can make everyday work easier.","I graduated \u003Cspan class=\u0022i\u0022\u003Ecum laude\u003C\/span\u003E with a \u003Cspan class=\u0022k\u0022\u003E3.87 GPA\u003C\/span\u003E and was honored as \u003Cspan class=\u0022k\u0022\u003EBest Graduate\u003C\/span\u003E of the \u003Cspan class=\u0022k\u0022\u003EInformatics Engineering program in the Faculty of Creative Industries\u003C\/span\u003E.","Alongside my studies, I joined \u003Cspan class=\u0022k\u0022\u003EBangkit Academy\u003C\/span\u003E, a program led by \u003Cspan class=\u0022k\u0022\u003EGoogle, GoTo, Tokopedia, and Traveloka\u003C\/span\u003E, where I focused on the Machine.","Outside of class, I was active in \u003Cspan class=\u0022k\u0022\u003EKeluarga Paduan Angklung (KEPANG)\u003C\/span\u003E, a campus arts organization, where I worked as \u003Cspan class=\u0022k\u0022\u003Esecretary\u003C\/span\u003E and later as \u003Cspan class=\u0022k\u0022\u003Epresident\u003C\/span\u003E.","Right now, I\u2019m open to opportunities in \u003Cspan class=\u0022k\u0022\u003Edata analysis, data mining, administration, and software development\u003C\/span\u003E. \u003Cspan class=\u0022h\u0022\u003EStill Learning, Always\u003C\/span\u003E"],"sections":[{"heading":"Experience","entries":[{"time":"Oct 2025","title":"UI\/UX Designer \u00b7 RSUD Bandung Kiwari","desc":"Created a redesign concept for the hospital\u2019s online registration page and service schedule, with light and dark modes and responsive layouts for desktop, iPad, and mobile.","photos":["assets\/about\/rsud-1.jpg","assets\/about\/rsud-2.jpg"]},{"time":"Sep \u2013 Dec 2024","title":"Machine Learning \u00b7 Bangkit Academy 2024 (MSIB)","desc":"Completed an intensive program led by Google, GoTo, and Traveloka, focusing on Machine Learning. Earned Full Graduate status with an average score of 85.30 (Grade A).","photos":["assets\/about\/bangkit-1.jpg","assets\/about\/bangkit-2.png"]},{"time":"2024","title":"President \u00b7 KEPANG (Student Activity Unit)","desc":"Led all KEPANG activities for the 2024 period, including planning and overseeing work programs, running regular rehearsals, preparing performances on campus and for external invitations, mentoring members, and serving as the main contact for outside parties.","photos":["assets\/about\/kepang-ketua-1.jpg","assets\/about\/kepang-2.jpg"]},{"time":"2023","title":"Secretary \u00b7 KEPANG (Student Activity Unit)","desc":"Managed KEPANG\u2019s administration for the 2023 period, including writing event proposals and reports and handling internal and external correspondence.","photos":["assets\/about\/kepang-sekretaris-1.jpg","assets\/about\/kepang-sekretaris-2.jpg"]}]},{"heading":"Education","entries":[{"time":"2022 \u2013 2026","title":"Universitas Teknologi Bandung","desc":"Bachelor of Computer Science (S.Kom.) in Informatics Engineering, GPA 3.87\/4.00, with a concentration in Creative Information Development (CID).","photos":["assets\/about\/kampus-2.jpg"]},{"time":"2019 \u2013 2022","title":"SMAN 1 Ciawi, Tasikmalaya","desc":"Science major, with an average score of 91.17\/100.","photos":["assets\/about\/SMA.jpg"]}]},{"heading":"Certifications","entries":[{"time":"2026","title":"Android Development Associate","desc":"Logical Operations","photos":["assets\/about\/sertifikat-android-1.png"]},{"time":"2026","title":"Project Integration Methodology of Excellence (PRIME)","desc":"Logical Operations","photos":["assets\/about\/sertifikat-prime-1.png"]},{"time":"2026","title":"TOEFL","desc":"Yayasan Bianglala Prima Edukasi","photos":["assets\/about\/sertifikat-toefl-1.png"]}]},{"heading":"Achievements","entries":[{"time":"2026","title":"Best Graduate, S1 Informatics Engineering","desc":"Assessed based on GPA, length of study, academic and organizational involvement, ethics, and final project.","photos":["assets\/about\/lulusan-terbaik-1.png","assets\/about\/utb-1.jpg","assets\/about\/Certificate-Wisudawan-Terbaik.jpg"]},{"time":"2026","title":"Cum Laude Graduate","desc":"Awarded for a GPA of 3.87\/4.00.","photos":["assets\/about\/cumlaude-1.png"]},{"time":"2025","title":"Bangkit Academy Full Graduate (Grade A)","desc":"Completed Bangkit 2024 Batch 2 focusing on Machine Learning as a Full Graduate, with an average score of 85.30 (Grade A).","photos":["assets\/about\/bangkit-certificate.jpg","assets\/about\/bangkit-transcript.jpg"]}]}]},"id":{"ui":{"menu":"Menu","hint":"Klik di sini","project":"Proyek","about":"Tentang Saya","contact":"Kontak","theme":"Tema","language":"Bahasa","worked_with":"Belajar dan Tumbuh Bersama:","all":"Semua","website":"Website","uiux":"UI\/UX","ml":"Machine Learning","tools":"Alat","back":"Kembali","all_projects":"Semua Proyek","download_cv":"Lihat CV","description":"Deskripsi","problem":"Masalah","solution":"Solusi","result":"Hasil","client_label":"Tempat \/ Klien","tools_label":"Alat","links_label":"Links","screens_label":"Gallery","watch_demo":"Tonton demo-nya!","video_placeholder":"Video demo \u2014 16:9","next_project":"proyek berikutnya"},"profile":{"name":"Evi Fauziah","title":"Evi Fauziah \u2014 Portfolio","intro":"Hai, aku Evi. Lulusan Teknik Informatika yang terbuka untuk peluang di bidang data, desain, pengembangan perangkat lunak, dan dunia teknologi informasi secara luas.","city":"Bandung","country":"Indonesia","cv":"assets\/CV.pdf"},"contacts":[{"label":"LinkedIn","url":"https:\/\/www.linkedin.com\/in\/evi-fauziah","mono":"in"},{"label":"GitHub","url":"https:\/\/github.com\/Sparklight15","mono":"GH"},{"label":"Email","url":"mailto:evifauziah2022@gmail.com","mono":"@"},{"label":"Lihat CV","url":null,"mono":"CV"}],"brands":[{"name":"RSUD Bandung Kiwari","logo":"assets\/about\/rsud-bandung-kiwari.png","logo_dark":"assets\/about\/rsud-bandung-kiwari-white.png","abbr":"RS","url":"https:\/\/rsudbandungkiwari.or.id\/"},{"name":"Bangkit Academy Led by Google, GoTo, dan Traveloka","logo":"assets\/about\/bangkit-academy.png","logo_dark":"assets\/about\/bangkit-academy-white.png","abbr":"B","url":"https:\/\/id.wikipedia.org\/wiki\/Bangkit_Academy"},{"name":"Keluarga Paduan Angklung (KEPANG)","logo":"assets\/about\/kepang.png","logo_dark":"assets\/about\/kepang-white.png","abbr":"KP","url":"https:\/\/www.instagram.com\/kepang_utb\/"},{"name":"Universitas Teknologi Bandung (UTB)","logo":"assets\/about\/utb.png","logo_dark":"assets\/about\/utb-white.png","abbr":"UTB","url":"https:\/\/utb-univ.id\/"}],"projects":[{"index":0,"cat":"uiux","title":"Redesain * UIUX Design","sub":"Perancangan ide redesain halaman pendaftaran online dan jadwal layanan RSUD Bandung Kiwari dengan mode light \u0026 dark serta tata letak responsif untuk desktop, iPad, dan mobile.","place_label":"Tempat","client":"RSUD Bandung Kiwari","time":"Oktober 2025","year":"Oct 2025","role":"UI\/UX Designer","ratio":"4\/3","grad":0,"tag":"UI\/UX","image":"assets\/projects\/thumb-redesain.jpeg","figma_url":"https:\/\/www.figma.com","url":"https:\/\/www.figma.com","video":null,"hide_video":true,"tools":["Figma"],"links":[{"label":"Link Project","url":"https:\/\/drive.google.com\/file\/d\/15VT3jKdpfe5GK3xjwFtKhiqKbbvCG5We\/view?usp=drive_link"}],"screens":[{"image":"assets\/projects\/redesain\/Beranda - Pallete 1 Light Mode - Ipad View.png","caption":"Home \u00b7 iPad"},{"image":"assets\/projects\/redesain\/Calendar - Pallete 1 Dark Mode - Dekstop View.png","caption":"Calendar \u00b7 Desktop"},{"image":"assets\/projects\/redesain\/Calendar - Pallete 1 Dark Mode - Ipad View.png","caption":"Calendar \u00b7 iPad"},{"image":"assets\/projects\/redesain\/Calendar - Pallete 1 Light Mode - Dekstop View.png","caption":"Calendar \u00b7 Light Desktop"},{"image":"assets\/projects\/redesain\/Calendar - Pallete 1 Light Mode - Ipad View.png","caption":"Calendar \u00b7 Light iPad"},{"image":"assets\/projects\/redesain\/Jadwal Dokter - Pallete A  Dark Mode - Dekstop View.png","caption":"Doctor Schedule \u00b7 Dark Desktop"},{"image":"assets\/projects\/redesain\/Jadwal Dokter - Pallete A  Light Mode - Dekstop View.png","caption":"Doctor Schedule \u00b7 Light Desktop"},{"image":"assets\/projects\/redesain\/Jadwal Dokter - Pallete A Dark Mode - Mobile View.png","caption":"Doctor Schedule \u00b7 Dark Mobile"},{"image":"assets\/projects\/redesain\/Jadwal Dokter - Pallete A Light Mode - Mobile View.png","caption":"Doctor Schedule \u00b7 Light Mobile"},{"image":"assets\/projects\/redesain\/SideBar - Pallete A Light Mode - Mobile  View.png","caption":"Sidebar \u00b7 Mobile"}]},{"index":1,"cat":"web","title":"Jobtracker * Website","sub":"Membantu pencari kerja memantau lamaran aktif tanpa repot menyalin data satu per satu ke sheet.","place_label":"Proyek","client":"Aplikasi Produktivitas Pribadi","time":"Oktober \u2013 Desember 2026","year":"2026","role":"Full stack Developer","ratio":"4\/5","grad":2,"tag":"Website","image":"assets\/projects\/thumb-jobtracker.mp4","figma_url":null,"url":null,"video":"assets\/projects\/jobtracker\/jobtacker-showcase.mp4","hide_video":false,"tools":["Tailwind CSS","Vite","JavaScript","Google Fonts","PHP","Laravel","Laragon","VS Code","MySQL"],"links":[{"label":"Link Project","url":"https:\/\/github.com\/Sparklight15\/jobtracker"}],"screens":[{"image":"assets\/projects\/jobtracker\/jobtacker-showcase.mp4","caption":"Showcase Video"},{"image":"assets\/projects\/jobtracker\/dashboard-1.png","caption":"Dashboard 1"},{"image":"assets\/projects\/jobtracker\/dashboard-2.png","caption":"Dashboard 2"},{"image":"assets\/projects\/jobtracker\/dashboard-3.png","caption":"Dashboard 3"},{"image":"assets\/projects\/jobtracker\/dashboard-4.png","caption":"Dashboard 4"},{"image":"assets\/projects\/jobtracker\/dashboard-5.png","caption":"Dashboard 5"},{"image":"assets\/projects\/jobtracker\/kanban-1.png","caption":"Kanban 1"},{"image":"assets\/projects\/jobtracker\/kanban-2.png","caption":"Kanban 2"},{"image":"assets\/projects\/jobtracker\/login.png","caption":"Login"},{"image":"assets\/projects\/jobtracker\/masterdata-1.png","caption":"Master Data 1"},{"image":"assets\/projects\/jobtracker\/masterdata-2.png","caption":"Master Data 2"}]}],"cards":[{"type":"project","index":0,"cat":"uiux","title":"Redesain * UIUX Design","sub":"Perancangan ide redesain halaman pendaftaran online dan jadwal layanan RSUD Bandung Kiwari dengan mode light \u0026 dark serta tata letak responsif untuk desktop, iPad, dan mobile.","place_label":"Tempat","client":"RSUD Bandung Kiwari","time":"Oktober 2025","year":"Oct 2025","role":"UI\/UX Designer","ratio":"4\/3","grad":0,"tag":"UI\/UX","image":"assets\/projects\/thumb-redesain.jpeg","figma_url":"https:\/\/www.figma.com","url":"https:\/\/www.figma.com","video":null,"hide_video":true,"tools":["Figma"],"links":[{"label":"Link Project","url":"https:\/\/drive.google.com\/file\/d\/15VT3jKdpfe5GK3xjwFtKhiqKbbvCG5We\/view?usp=drive_link"}],"screens":[{"image":"assets\/projects\/redesain\/Beranda - Pallete 1 Light Mode - Ipad View.png","caption":"Home \u00b7 iPad"},{"image":"assets\/projects\/redesain\/Calendar - Pallete 1 Dark Mode - Dekstop View.png","caption":"Calendar \u00b7 Desktop"},{"image":"assets\/projects\/redesain\/Calendar - Pallete 1 Dark Mode - Ipad View.png","caption":"Calendar \u00b7 iPad"},{"image":"assets\/projects\/redesain\/Calendar - Pallete 1 Light Mode - Dekstop View.png","caption":"Calendar \u00b7 Light Desktop"},{"image":"assets\/projects\/redesain\/Calendar - Pallete 1 Light Mode - Ipad View.png","caption":"Calendar \u00b7 Light iPad"},{"image":"assets\/projects\/redesain\/Jadwal Dokter - Pallete A  Dark Mode - Dekstop View.png","caption":"Doctor Schedule \u00b7 Dark Desktop"},{"image":"assets\/projects\/redesain\/Jadwal Dokter - Pallete A  Light Mode - Dekstop View.png","caption":"Doctor Schedule \u00b7 Light Desktop"},{"image":"assets\/projects\/redesain\/Jadwal Dokter - Pallete A Dark Mode - Mobile View.png","caption":"Doctor Schedule \u00b7 Dark Mobile"},{"image":"assets\/projects\/redesain\/Jadwal Dokter - Pallete A Light Mode - Mobile View.png","caption":"Doctor Schedule \u00b7 Light Mobile"},{"image":"assets\/projects\/redesain\/SideBar - Pallete A Light Mode - Mobile  View.png","caption":"Sidebar \u00b7 Mobile"}]},{"type":"project","index":1,"cat":"web","title":"Jobtracker * Website","sub":"Membantu pencari kerja memantau lamaran aktif tanpa repot menyalin data satu per satu ke sheet.","place_label":"Proyek","client":"Aplikasi Produktivitas Pribadi","time":"Oktober \u2013 Desember 2026","year":"2026","role":"Full stack Developer","ratio":"4\/5","grad":2,"tag":"Website","image":"assets\/projects\/thumb-jobtracker.mp4","figma_url":null,"url":null,"video":"assets\/projects\/jobtracker\/jobtacker-showcase.mp4","hide_video":false,"tools":["Tailwind CSS","Vite","JavaScript","Google Fonts","PHP","Laravel","Laragon","VS Code","MySQL"],"links":[{"label":"Link Project","url":"https:\/\/github.com\/Sparklight15\/jobtracker"}],"screens":[{"image":"assets\/projects\/jobtracker\/jobtacker-showcase.mp4","caption":"Showcase Video"},{"image":"assets\/projects\/jobtracker\/dashboard-1.png","caption":"Dashboard 1"},{"image":"assets\/projects\/jobtracker\/dashboard-2.png","caption":"Dashboard 2"},{"image":"assets\/projects\/jobtracker\/dashboard-3.png","caption":"Dashboard 3"},{"image":"assets\/projects\/jobtracker\/dashboard-4.png","caption":"Dashboard 4"},{"image":"assets\/projects\/jobtracker\/dashboard-5.png","caption":"Dashboard 5"},{"image":"assets\/projects\/jobtracker\/kanban-1.png","caption":"Kanban 1"},{"image":"assets\/projects\/jobtracker\/kanban-2.png","caption":"Kanban 2"},{"image":"assets\/projects\/jobtracker\/login.png","caption":"Login"},{"image":"assets\/projects\/jobtracker\/masterdata-1.png","caption":"Master Data 1"},{"image":"assets\/projects\/jobtracker\/masterdata-2.png","caption":"Master Data 2"}]},{"type":"tool","title":"Figma","sub":"Desain ulang RSUD, mode terang \u0026 gelap","image":"assets\/projects\/thumb-figma.jpeg","ratio":"1\/1"},{"type":"tool","title":"Laragon","sub":"Lingkungan pengembangan web lokal","image":"assets\/projects\/thumb-laragon.jpeg","ratio":"5\/4"},{"type":"tool","title":"SQL","sub":"Query database","image":"assets\/projects\/thumb-sql.jpeg","ratio":"1\/1"},{"type":"tool","title":"PHP","sub":"Pengembangan web","image":"assets\/projects\/thumb-php.jpeg","ratio":"5\/4"},{"type":"tool","title":"VS Code","sub":"Editor kode \u0026 alur kerja","image":"assets\/projects\/thumb-vscode.jpeg","ratio":"1\/1"}],"story":["Halo, saya \u003Cspan class=\u0022i\u0022\u003EEvi Fauziah\u003C\/span\u003E, lulusan baru \u003Cspan class=\u0022k\u0022\u003ETeknik Informatika\u003C\/span\u003E dari \u003Cspan class=\u0022k\u0022\u003EUniversitas Teknologi Bandung\u003C\/span\u003E.","Saya tertarik pada \u003Cspan class=\u0022k\u0022\u003Edata, desain\u003C\/span\u003E, dan cara teknologi membantu pekerjaan sehari-hari.","Saya lulus dengan predikat \u003Cspan class=\u0022i\u0022\u003Ecum laude\u003C\/span\u003E (\u003Cspan class=\u0022k\u0022\u003EIPK 3,87\u003C\/span\u003E) dan dinobatkan sebagai \u003Cspan class=\u0022k\u0022\u003Ewisudawan terbaik\u003C\/span\u003E \u003Cspan class=\u0022k\u0022\u003EProgram Studi Teknik Informatika, Fakultas Industri Kreatif\u003C\/span\u003E.","Di sela perkuliahan, saya mengikuti \u003Cspan class=\u0022k\u0022\u003EBangkit Academy\u003C\/span\u003E, program yang diinisiasi \u003Cspan class=\u0022k\u0022\u003EGoogle, GoTo, Tokopedia, dan Traveloka\u003C\/span\u003E, dengan fokus Machine Learning. Saya juga menjalani magang di \u003Cspan class=\u0022k\u0022\u003ERSUD Bandung Kiwari\u003C\/span\u003E dengan fokus \u003Cspan class=\u0022k\u0022\u003EUI\/UX design\u003C\/span\u003E.","Di luar akademik, saya aktif di \u003Cspan class=\u0022k\u0022\u003EKeluarga Paduan Angklung (KEPANG)\u003C\/span\u003E, organisasi kesenian kampus, sebagai \u003Cspan class=\u0022k\u0022\u003Estaf sekretaris\u003C\/span\u003E hingga menjabat sebagai \u003Cspan class=\u0022k\u0022\u003Eketua umum\u003C\/span\u003E.","Saat ini saya terbuka untuk peluang di bidang \u003Cspan class=\u0022k\u0022\u003Eanalisis data, data mining, administrasi, dan pengembangan perangkat lunak\u003C\/span\u003E. \u003Cspan class=\u0022h\u0022\u003EMasih belajar, selalu.\u003C\/span\u003E"],"sections":[{"heading":"Pengalaman","entries":[{"time":"Okt 2025","title":"UI\/UX Designer \u00b7 RSUD Bandung Kiwari","desc":"Perancangan ide redesain halaman pendaftaran online dan jadwal layanan RSUD Bandung Kiwari dengan mode light \u0026 dark serta tata letak responsif untuk desktop, iPad, dan mobile.","photos":["assets\/about\/rsud-1.jpg","assets\/about\/rsud-2.jpg"]},{"time":"Sep \u2013 Des 2024","title":"Machine Learning \u00b7 Bangkit Academy 2024 (MSIB)","desc":"Mengikuti pelatihan intensif yang diinisiasi Google, GoTo, dan Traveloka dengan fokus pada Machine Learning. Lulus penuh (Full Graduate) dengan nilai rata-rata 85,30 (Grade A).","photos":["assets\/about\/bangkit-1.jpg","assets\/about\/bangkit-2.png"]},{"time":"2024","title":"Ketua Umum \u00b7 Unit Kegiatan Mahasiswa (KEPANG)","desc":"Memimpin dan mengoordinasikan seluruh kegiatan UKM KEPANG periode 2024. Tanggung jawab mencakup menyusun dan mengawal program kerja, memimpin latihan rutin, menyiapkan pementasan di kampus maupun undangan eksternal, membina anggota, serta menjadi penghubung dengan pihak eksternal.","photos":["assets\/about\/kepang-ketua-1.jpg","assets\/about\/kepang-2.jpg"]},{"time":"2023","title":"Sekretaris \u00b7 Unit Kegiatan Mahasiswa (KEPANG)","desc":"Mengelola administrasi organisasi UKM KEPANG periode 2023. Tanggung jawab mencakup menyusun proposal dan laporan kegiatan, serta mengelola surat-menyurat internal dan eksternal.","photos":["assets\/about\/kepang-sekretaris-1.jpg","assets\/about\/kepang-sekretaris-2.jpg"]}]},{"heading":"Pendidikan","entries":[{"time":"2022 \u2013 2026","title":"Universitas Teknologi Bandung","desc":"Sarjana Komputer (S.Kom.), Teknik Informatika, IPK 3,87\/4,00, Konsentrasi Creative Information Development (CID).","photos":["assets\/about\/kampus-2.jpg"]},{"time":"2019 \u2013 2022","title":"SMAN 1 Ciawi, Tasikmalaya","desc":"Jurusan MIPA, nilai rata-rata 91,17 \/ 100.","photos":["assets\/about\/SMA.jpg"]}]},{"heading":"Sertifikasi","entries":[{"time":"2026","title":"Android Development Associate","desc":"Logical Operations","photos":["assets\/about\/sertifikat-android-1.png"]},{"time":"2026","title":"Project Integration Methodology of Excellence (PRIME)","desc":"Logical Operations","photos":["assets\/about\/sertifikat-prime-1.png"]},{"time":"2026","title":"TOEFL","desc":"Yayasan Bianglala Prima Edukasi","photos":["assets\/about\/sertifikat-toefl-1.png"]}]},{"heading":"Pencapaian","entries":[{"time":"2026","title":"Wisudawan Terbaik, S1 Teknik Informatika","desc":"Dinilai berdasarkan IPK, masa studi, keaktifan akademik, keaktifan organisasi, etika, dan tugas akhir.","photos":["assets\/about\/lulusan-terbaik-1.png","assets\/about\/utb-1.jpg","assets\/about\/Certificate-Wisudawan-Terbaik.jpg"]},{"time":"2026","title":"Lulusan Cum Laude","desc":"Dinilai berdasarkan IPK, dengan perolehan 3,87\/4,00.","photos":["assets\/about\/cumlaude-1.png"]},{"time":"2025","title":"Full Graduate Bangkit Academy (Grade A)","desc":"Menyelesaikan program Bangkit 2024 Batch 2 pada fokus Machine Learning sebagai Full Graduate dengan nilai rata-rata 85,30 (Grade A).","photos":["assets\/about\/bangkit-certificate.jpg","assets\/about\/bangkit-transcript.jpg"]}]}]}}</script>
+                <script id="projects-data" type="application/json">[{"index":0,"cat":"uiux","title":"Redesain * UIUX Design","sub":"Redesign concept for the RSUD Bandung Kiwari online registration page and service schedule with light and dark modes as well as responsive layouts for desktop, iPad, and mobile.","place_label":"Place","client":"RSUD Bandung Kiwari","time":"October 2025","year":"Oct 2025","role":"UI\/UX Designer","ratio":"4\/3","grad":0,"tag":"UI\/UX","image":"assets\/projects\/thumb-redesain.jpeg","figma_url":"https:\/\/www.figma.com","url":"https:\/\/www.figma.com","video":null,"hide_video":true,"tools":["Figma"],"links":[{"label":"Project Link","url":"https:\/\/drive.google.com\/file\/d\/15VT3jKdpfe5GK3xjwFtKhiqKbbvCG5We\/view?usp=drive_link"}],"screens":[{"image":"assets\/projects\/redesain\/Beranda - Pallete 1 Light Mode - Ipad View.png","caption":"Home \u00b7 iPad"},{"image":"assets\/projects\/redesain\/Calendar - Pallete 1 Dark Mode - Dekstop View.png","caption":"Calendar \u00b7 Desktop"},{"image":"assets\/projects\/redesain\/Calendar - Pallete 1 Dark Mode - Ipad View.png","caption":"Calendar \u00b7 iPad"},{"image":"assets\/projects\/redesain\/Calendar - Pallete 1 Light Mode - Dekstop View.png","caption":"Calendar \u00b7 Light Desktop"},{"image":"assets\/projects\/redesain\/Calendar - Pallete 1 Light Mode - Ipad View.png","caption":"Calendar \u00b7 Light iPad"},{"image":"assets\/projects\/redesain\/Jadwal Dokter - Pallete A  Dark Mode - Dekstop View.png","caption":"Doctor Schedule \u00b7 Dark Desktop"},{"image":"assets\/projects\/redesain\/Jadwal Dokter - Pallete A  Light Mode - Dekstop View.png","caption":"Doctor Schedule \u00b7 Light Desktop"},{"image":"assets\/projects\/redesain\/Jadwal Dokter - Pallete A Dark Mode - Mobile View.png","caption":"Doctor Schedule \u00b7 Dark Mobile"},{"image":"assets\/projects\/redesain\/Jadwal Dokter - Pallete A Light Mode - Mobile View.png","caption":"Doctor Schedule \u00b7 Light Mobile"},{"image":"assets\/projects\/redesain\/SideBar - Pallete A Light Mode - Mobile  View.png","caption":"Sidebar \u00b7 Mobile"}]},{"index":1,"cat":"web","title":"Jobtracker * Website","sub":"Helps job seekers track active applications in one place without manually copying data into spreadsheets.","place_label":"Project","client":"Personal Productivity Application","time":"October \u2013 December 2026","year":"2026","role":"Full stack Developer","ratio":"4\/5","grad":2,"tag":"Website","image":"assets\/projects\/thumb-jobtracker.mp4","figma_url":null,"url":null,"video":"assets\/projects\/jobtracker\/jobtacker-showcase.mp4","hide_video":false,"tools":["Tailwind CSS","Vite","JavaScript","Google Fonts","PHP","Laravel","Laragon","VS Code","MySQL"],"links":[{"label":"Project Link","url":"https:\/\/github.com\/Sparklight15\/jobtracker"}],"screens":[{"image":"assets\/projects\/jobtracker\/jobtacker-showcase.mp4","caption":"Showcase Video"},{"image":"assets\/projects\/jobtracker\/dashboard-1.png","caption":"Dashboard 1"},{"image":"assets\/projects\/jobtracker\/dashboard-2.png","caption":"Dashboard 2"},{"image":"assets\/projects\/jobtracker\/dashboard-3.png","caption":"Dashboard 3"},{"image":"assets\/projects\/jobtracker\/dashboard-4.png","caption":"Dashboard 4"},{"image":"assets\/projects\/jobtracker\/dashboard-5.png","caption":"Dashboard 5"},{"image":"assets\/projects\/jobtracker\/kanban-1.png","caption":"Kanban 1"},{"image":"assets\/projects\/jobtracker\/kanban-2.png","caption":"Kanban 2"},{"image":"assets\/projects\/jobtracker\/login.png","caption":"Login"},{"image":"assets\/projects\/jobtracker\/masterdata-1.png","caption":"Master Data 1"},{"image":"assets\/projects\/jobtracker\/masterdata-2.png","caption":"Master Data 2"}]}]</script>
+        <script src="/js/main.js?v=1796668139"></script>
+</body>
+
+</html>
