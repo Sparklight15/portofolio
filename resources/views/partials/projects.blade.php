@@ -67,34 +67,37 @@
     <div class="pd-bg-mesh" aria-hidden="true"></div>
     <div class="pd-shade" aria-hidden="true"></div>
 
-    <button type="button" class="pd-ic pd-arrow pd-prev" id="pdProjPrev" aria-label="Previous project">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12.5 4l-6 6 6 6" />
-        </svg>
-    </button>
-    <button type="button" class="pd-ic pd-arrow pd-next" id="pdProjNext" aria-label="Next project">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7.5 4l6 6-6 6" />
-        </svg>
-    </button>
+    {{-- Navbar tetap di atas layar (fixed), tidak ikut scroll. Sengaja di luar .pd-popup karena popup memakai backdrop-filter. --}}
+    <nav class="pd-nav" aria-label="Project actions">
+        <button class="pd-pill pd-close" id="pdClose" type="button">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 2L4 7l5 5" />
+            </svg>
+            <span id="pdBackLabel">Back</span>
+        </button>
+
+        <div class="pd-group">
+            <button type="button" class="pd-step" id="pdProjPrev" aria-label="Previous project">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12.5 4l-6 6 6 6" />
+                </svg>
+            </button>
+            <a class="pd-pill pd-primary" id="pdOpenLink" href="#" target="_blank" rel="noopener">Open project</a>
+            <button type="button" class="pd-step" id="pdProjNext" aria-label="Next project">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7.5 4l6 6-6 6" />
+                </svg>
+            </button>
+        </div>
+    </nav>
 
     <div class="pd-stage">
         <main class="pd-popup" role="dialog" aria-modal="true" aria-labelledby="pdTitle">
             <section class="pd-info">
                 <div class="pd-top">
-                    <nav class="pd-nav" aria-label="Project actions">
-                        <button class="pd-pill pd-close" id="pdClose" type="button">
-                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M9 2L4 7l5 5" />
-                            </svg>
-                            <span id="pdBackLabel">Kembali</span>
-                        </button>
-                        <a class="pd-pill pd-primary" id="pdOpenLink" href="#" target="_blank" rel="noopener">Buka
-                            project</a>
-                    </nav>
                     <h1 class="pd-title" id="pdTitle"></h1>
                 </div>
 

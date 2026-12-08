@@ -44,7 +44,7 @@ addEventListener('resize',queueMasonry);
 addEventListener('load',queueMasonry);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(queueMasonry);
 
-/* ===== Splash: gambar ± → terbang → jatuh → memantul → duduk di headline (teknik FLIP) ===== */
+/* ===== Splash: gambar bintang → terbang → jatuh → memantul → duduk di headline (teknik FLIP) ===== */
 (async function splash(){
   const root=document.documentElement;
   if(!root.classList.contains('splash-on'))return;
@@ -485,12 +485,18 @@ function renderProjectPopup(idx, animateSwap = false){
   const tiles = collectGalleryTiles(p, T);
   renderBentoGrid(tiles, T);
 
+  /* Saat pindah proyek, scroll detail kembali ke atas (navbar tetap fixed) */
+  const stage = $('.pd-stage');
+  if(stage) stage.scrollTop = 0;
+  const gScroll = $('.pd-scroll');
+  if(gScroll) gScroll.scrollTop = 0;
+
   if(animateSwap && $('#projectModal')?.classList.contains('open')){
     triggerPdSwap();
   }
 }
 
-function openProjectModal(idx){
+function openProjectModal(idx, skipCommit){
   const modal = $('#projectModal');
   if(!modal) return;
   modal.classList.remove('is-swapping');
@@ -499,18 +505,13 @@ function openProjectModal(idx){
   modal.setAttribute('aria-hidden', 'false');
   requestAnimationFrame(() => packPuzzleRows($('#pdBento')));
   $$('#pdBento video').forEach(v => {
-    try{
-      v.muted = true;
-      v.currentTime = 0;
-      const p = v.play();
-      if(p && p.catch) p.catch(() => {});
-    }catch(e){}
+    try{ v.muted = true; v.currentTime = 0; const p = v.play(); if(p && p.catch) p.catch(() => {}); }catch(e){}
   });
   syncHomeLock();
-  commitState();
+  if(!skipCommit) commitState();
 }
 
-function closeProjectModal(){
+function closeProjectModal(skipCommit){
   const modal = $('#projectModal');
   if(!modal) return;
   modal.classList.remove('open', 'is-swapping');
@@ -518,23 +519,29 @@ function closeProjectModal(){
   activeProjectIdx = null;
   $$('#pdBento video').forEach(v => { try{ v.pause(); v.currentTime = 0; }catch(e){} });
   syncHomeLock();
-  commitState();
+  if(!skipCommit) commitState(true);
+}
+
+/* Back dari detail: kembali ke daftar proyek (sama seperti tombol back HP) */
+function backFromProject(){
+  if(history.state && history.state.pd && location.hash.startsWith('#project-')) history.back();
+  else closeProjectModal();
 }
 
 $('#pdClose')?.addEventListener('click', e => {
   e.stopPropagation();
-  closeProjectModal();
+  backFromProject();
 });
 $('#projectModal')?.addEventListener('click', e => {
-  if(e.target === $('#projectModal') || e.target === $('.pd-stage')) closeProjectModal();
+  if(e.target === $('#projectModal') || e.target === $('.pd-stage')) backFromProject();
 });
 $('#pdProjPrev')?.addEventListener('click', e => {
   e.stopPropagation();
-  if(activeProjectIdx !== null) renderProjectPopup(activeProjectIdx - 1, true);
+  if(activeProjectIdx !== null){ renderProjectPopup(activeProjectIdx - 1, true); commitState(true); }
 });
 $('#pdProjNext')?.addEventListener('click', e => {
   e.stopPropagation();
-  if(activeProjectIdx !== null) renderProjectPopup(activeProjectIdx + 1, true);
+  if(activeProjectIdx !== null){ renderProjectPopup(activeProjectIdx + 1, true); commitState(true); }
 });
 
 addEventListener('resize', () => {
@@ -547,7 +554,7 @@ document.addEventListener('keydown', e => {
   const modalOpen = $('#projectModal')?.classList.contains('open');
   if(e.key === 'Escape'){
     if(lb.style.display === 'flex'){ lb.style.display = 'none'; return; }
-    if(modalOpen){ closeProjectModal(); return; }
+    if(modalOpen){ backFromProject(); return; }
     $$('.ov').forEach(o => o.classList.remove('open'));
     toggle(false);
     syncHomeLock();
@@ -555,8 +562,8 @@ document.addEventListener('keydown', e => {
     return;
   }
   if(modalOpen && lb.style.display !== 'flex' && activeProjectIdx !== null){
-    if(e.key === 'ArrowLeft'){ e.preventDefault(); renderProjectPopup(activeProjectIdx - 1, true); }
-    if(e.key === 'ArrowRight'){ e.preventDefault(); renderProjectPopup(activeProjectIdx + 1, true); }
+    if(e.key === 'ArrowLeft'){ e.preventDefault(); renderProjectPopup(activeProjectIdx - 1, true); commitState(true); }
+    if(e.key === 'ArrowRight'){ e.preventDefault(); renderProjectPopup(activeProjectIdx + 1, true); commitState(true); }
   }
 });
 
@@ -668,6 +675,8 @@ document.addEventListener('click',e=>{
 
 /* ===== Ingat posisi terakhir (refresh tetap di halaman yang sama) ===== */
 function currentHash(){
+  if($('#projectModal')?.classList.contains('open') && activeProjectIdx !== null)
+    return '#project-' + activeProjectIdx;
   if($('#about')?.classList.contains('open')) return '#about';
   if($('#projects')?.classList.contains('open')) return '#projects';
   return '';
@@ -676,17 +685,21 @@ function currentHash(){
 function commitState(replace){
   const h = currentHash();
   if(h === location.hash || (h === '' && !location.hash)) return;
+  const st = h.startsWith('#project-') ? { pd: 1 } : null;
   try{
     const url = location.pathname + location.search + h;
-    if(replace) history.replaceState(null, '', url);
-    else history.pushState(null, '', url);
+    if(replace) history.replaceState(st, '', url);
+    else history.pushState(st, '', url);
   }catch(e){}
 }
 
 function applyHash(){
   const h = location.hash;
-  const want = h === '#projects' ? 'projects' : (h === '#about' ? 'about' : '');
+  const m = h.match(/^#project-(\d+)$/);
+  const want = (m || h === '#projects') ? 'projects' : (h === '#about' ? 'about' : '');
   $$('.ov').forEach(o => o.classList.toggle('open', o.id === want));
+  if(m) openProjectModal(Number(m[1]), true);
+  else closeProjectModal(true);
   toggle(false);
   syncHomeLock();
 }
@@ -701,7 +714,7 @@ const scrollKey = () => 'scroll:' + currentHash();
 
 (function restoreState(){
   const root = document.documentElement;
-  const hasState = /^#(projects|about)$/.test(location.hash);
+  const hasState = /^#(projects|about|project-\d+)$/.test(location.hash);
 
   if(hasState){
     applyHash();
