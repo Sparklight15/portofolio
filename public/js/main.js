@@ -128,12 +128,11 @@ function buildGal(){
     const ph=(r.dataset.photos||'').split(',').filter(Boolean);
     if(!ph.length)return;
     const g=document.createElement('div');g.className='gal';
-    ph.forEach(s=>{const f=document.createElement('figure');f.className='frame';const im=new Image();im.src=s;im.alt='Documentation photo';f.appendChild(im);g.appendChild(f)});
+    ph.forEach(s=>{const f=document.createElement('figure');f.className='frame';const im=new Image();im.src=resolveAssetUrl(s.trim());im.alt='Documentation photo';f.appendChild(im);g.appendChild(f)});
     g.onclick=e=>{if(e.target.tagName==='IMG'){lb.firstChild.src=e.target.src;lb.style.display='flex'}};
     r.querySelector('div')?.append(g);
   });
 }
-buildGal();
 
 /* ===== Glass Bento Project Detail Popup Modal ===== */
 const VIDEO_RE = /\.(mp4|webm|ogg)$/i;
@@ -211,11 +210,27 @@ function getProjectsList(){
   return [];
 }
 
+/*
+  FIX GitHub Pages:
+  Dulu fungsi ini selalu menambah "/" di depan path, sehingga di
+  sparklight15.github.io/portofolio/ gambar dicari ke /assets/... (404).
+  Sekarang path di-resolve relatif ke folder halaman (document.baseURI),
+  jadi otomatis jadi /portofolio/assets/... di GitHub Pages,
+  dan tetap benar di localhost atau domain sendiri.
+*/
 function resolveAssetUrl(path){
   if(!path) return '';
-  if(/^(https?:\/\/|\/|data:|blob:)/i.test(path)) return path;
-  return '/' + path.replace(/^\/+/, '');
+  path = String(path).trim();
+  // URL absolut / data / blob / mailto / tel / anchor dibiarkan apa adanya
+  if(/^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(path)) return path;
+  try{
+    return new URL(path.replace(/^\/+/, ''), document.baseURI).href;
+  }catch(e){
+    return path;
+  }
 }
+
+buildGal();
 
 function collectGalleryTiles(p, T){
   const tiles = [];
