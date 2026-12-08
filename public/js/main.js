@@ -128,7 +128,7 @@ function buildGal(){
     const ph=(r.dataset.photos||'').split(',').filter(Boolean);
     if(!ph.length)return;
     const g=document.createElement('div');g.className='gal';
-    ph.forEach(s=>{const f=document.createElement('figure');f.className='frame';const im=new Image();im.src=resolveAssetUrl(s.trim());im.alt='Documentation photo';f.appendChild(im);g.appendChild(f)});
+    ph.forEach(s=>{const f=document.createElement('figure');f.className='frame';const im=new Image();im.src=s;im.alt='Documentation photo';f.appendChild(im);g.appendChild(f)});
     g.onclick=e=>{if(e.target.tagName==='IMG'){lb.firstChild.src=e.target.src;lb.style.display='flex'}};
     r.querySelector('div')?.append(g);
   });
