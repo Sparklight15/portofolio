@@ -48,20 +48,21 @@ jobs:
 
       - name: Ubah jadi HTML statis
         run: |
-          mkdir dist
-          cp -r public/. dist/
-          rm -f dist/index.php dist/.htaccess dist/hot
+          rm -rf _site
+          mkdir _site
+          cp -r public/. _site/
+          rm -f _site/index.php _site/.htaccess _site/hot
           php artisan serve --port=8000 &
           sleep 3
-          curl --fail --retry 10 --retry-connrefused http://127.0.0.1:8000/ -o dist/index.html
-          sed -i -E 's#(href|src)="/([^/"]|")#\1="/portofolio/\2#g' dist/index.html
-          sed -i 's#http://127.0.0.1:8000#/portofolio#g' dist/index.html
+          curl --fail --retry 10 --retry-connrefused http://127.0.0.1:8000/ -o _site/index.html
+          sed -i -E 's#(href|src)="/([^/"]|")#\1="/portofolio/\2#g' _site/index.html
+          sed -i 's#http://127.0.0.1:8000#/portofolio#g' _site/index.html
 
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: dist
+          path: _site
 
       - id: deployment
         uses: actions/deploy-pages@v4
