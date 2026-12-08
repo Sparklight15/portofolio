@@ -1,0 +1,67 @@
+name: Deploy ke GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+
+      - name: Install Laravel
+        run: |
+          composer install --no-interaction --prefer-dist
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Build Vite (kalau dipakai)
+        run: |
+          if grep -rq "@vite" resources/views; then
+            npm install
+            npm run build
+          fi
+
+      - name: Ubah jadi HTML statis
+        run: |
+          mkdir dist
+          cp -r public/. dist/
+          rm -f dist/index.php dist/.htaccess dist/hot
+          php artisan serve --port=8000 &
+          sleep 3
+          curl --fail --retry 10 --retry-connrefused http://127.0.0.1:8000/ -o dist/index.html
+          sed -i -E 's#(href|src)="/([^/"]|")#\1="/portofolio/\2#g' dist/index.html
+          sed -i 's#http://127.0.0.1:8000#/portofolio#g' dist/index.html
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
