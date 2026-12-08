@@ -295,7 +295,7 @@ return [
             'id' => 'Saya lulus dengan predikat <span class="i">cum laude</span> (<span class="k">IPK 3,87</span>) dan dinobatkan sebagai <span class="k">wisudawan terbaik</span> <span class="k">Program Studi Teknik Informatika, Fakultas Industri Kreatif</span>.',
         ],
         [
-            'en' => 'Alongside my studies, I joined <span class="k">Bangkit Academy</span>, a program led by <span class="k">Google, GoTo, Tokopedia, and Traveloka</span>, where I focused on the Machine.',
+            'en' => 'Alongside my studies, I joined <span class="k">Bangkit Academy</span>, a program led by <span class="k">Google, GoTo, Tokopedia, and Traveloka</span>, where I focused on the Machine Learning.',
             'id' => 'Di sela perkuliahan, saya mengikuti <span class="k">Bangkit Academy</span>, program yang diinisiasi <span class="k">Google, GoTo, Tokopedia, dan Traveloka</span>, dengan fokus Machine Learning. Saya juga menjalani magang di <span class="k">RSUD Bandung Kiwari</span> dengan fokus <span class="k">UI/UX design</span>.',
         ],
         [
