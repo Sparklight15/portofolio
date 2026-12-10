@@ -210,15 +210,13 @@ return [
             'video' => 'assets/projects/jobtracker/jobtacker-showcase.mp4',
             'hide_video' => false,
             'tools' => [
-                'Tailwind CSS',
-                'Vite',
-                'JavaScript',
-                'Google Fonts',
+                'Tailwind',
+                'Javascript',
                 'PHP',
                 'Laravel',
                 'Laragon',
-                'VS Code',
-                'MySQL',
+                'Vscode',
+                'MySql',
             ],
             'links' => [
                 [
@@ -276,11 +274,15 @@ return [
     ],
 
     'tools' => [
-        ['name' => 'Figma',   'desc' => ['en' => 'RSUD redesign, light & dark', 'id' => 'Desain ulang RSUD, mode terang & gelap'], 'image' => 'assets/projects/thumb-figma.jpeg'],
-        ['name' => 'Laragon', 'desc' => ['en' => 'Local web development environment', 'id' => 'Lingkungan pengembangan web lokal'], 'image' => 'assets/projects/thumb-laragon.jpeg'],
-        ['name' => 'SQL',     'desc' => ['en' => 'Database querying', 'id' => 'Query database'],                                   'image' => 'assets/projects/thumb-sql.jpeg'],
-        ['name' => 'PHP',     'desc' => ['en' => 'Web development', 'id' => 'Pengembangan web'],                                   'image' => 'assets/projects/thumb-php.jpeg'],
-        ['name' => 'VS Code', 'desc' => ['en' => 'Code editor & workflow', 'id' => 'Editor kode & alur kerja'],                    'image' => 'assets/projects/thumb-vscode.jpeg'],
+        ['name' => 'Figma',            'desc' => ['en' => 'RSUD redesign, light & dark', 'id' => 'Desain ulang RSUD, mode terang & gelap'],        'image' => 'assets/projects/logo-figma.png'],
+        ['name' => 'Laragon',          'desc' => ['en' => 'Local web development environment', 'id' => 'Lingkungan pengembangan web lokal'],        'image' => 'assets/projects/logo-laragon.png'],
+        ['name' => 'MySql',            'desc' => ['en' => 'Relational database management', 'id' => 'Manajemen basis data relasional'],             'image' => 'assets/projects/logo-mysql.png'],
+        ['name' => 'PHP',              'desc' => ['en' => 'Web development', 'id' => 'Pengembangan web'],                                          'image' => 'assets/projects/logo-php.png'],
+        ['name' => 'Vscode',           'desc' => ['en' => 'Code editor & workflow', 'id' => 'Editor kode & alur kerja'],                           'image' => 'assets/projects/logo-vscode.png'],
+        ['name' => 'Tailwind',         'desc' => ['en' => 'Utility-first CSS styling', 'id' => 'Styling antarmuka berbasis utilitas'],             'image' => 'assets/projects/logo-tailwind.png'],
+        ['name' => 'Javascript',       'desc' => ['en' => 'Interactive UI behavior', 'id' => 'Interaksi dan logika antarmuka'],                 'image' => 'assets/projects/logo-javascript.png'],
+        ['name' => 'Google Workspace', 'desc' => ['en' => 'Docs, Sheets, Drive & collaboration', 'id' => 'Docs, Sheets, Drive & kolaborasi'],      'image' => 'assets/projects/logo-googleworkspace.png'],
+        ['name' => 'Microsoft Office', 'desc' => ['en' => 'Word, Excel, PowerPoint & documentation', 'id' => 'Word, Excel, PowerPoint & dokumentasi'], 'image' => 'assets/projects/logo-microsoftoffice.png'],
     ],
 
     // Narasi halaman About Me. Boleh memakai <span class="i|k|h"> (i = miring, k = tebal, h = tulisan tangan pink).

@@ -1,6 +1,7 @@
 @php
     $cards = $cards ?? [];
     $gradients = $gradients ?? config('portfolio.gradients', []);
+    $tools = $tools ?? config('portfolio.tools', []);
     $ui = $ui ?? [];
 @endphp
 
@@ -13,6 +14,7 @@
             aria-label="{{ $ui['back'] ?? 'Back' }}" data-i18n-aria="ui.back">‹ <span
                 data-i18n="ui.back">{{ $ui['back'] ?? 'Back' }}</span></button>
     </div>
+
     <div class="masonry" id="masonry">
         @foreach ($cards as $idx => $c)
             @if ($c['type'] === 'tool')
@@ -59,6 +61,12 @@
                 </div>
             @endif
         @endforeach
+    </div>
+
+    {{-- Grid kotak-kotak kecil khusus saat filter Tools aktif --}}
+    <div class="tools-stage" id="toolsStage" hidden>
+        <div class="tools-board" id="toolsBoard" aria-label="{{ $ui['tools'] ?? 'Tools' }}"
+            data-fallback-tools='@json($tools)'></div>
     </div>
 </section>
 

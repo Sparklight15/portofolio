@@ -26,7 +26,7 @@ document.addEventListener('click',()=>toggle(false));
 /* ===== Masonry grid halaman Projects ===== */
 function layoutMasonry(){
   const m=$('#masonry');
-  if(!m)return;
+  if(!m||m.hidden)return;
   const gap=parseFloat(getComputedStyle(m).getPropertyValue('--gap'))||12;
   m.classList.add('packed');
   [...m.children].forEach(c=>{
@@ -202,6 +202,45 @@ function getProjectsList(){
   return [];
 }
 
+function localizeField(val, loc){
+  if(val && typeof val === 'object'){
+    return val[loc] ?? val.en ?? val.id ?? '';
+  }
+  return val ?? '';
+}
+
+function getToolsList(){
+  const loc = getCurrentLocale();
+  const i18nEl = $('#i18n-data');
+  if(i18nEl){
+    try{
+      const dict = JSON.parse(i18nEl.textContent);
+      const rawTools = dict?.[loc]?.tools || dict?.en?.tools || dict?.id?.tools;
+      if(Array.isArray(rawTools) && rawTools.length){
+        return rawTools.map(item => ({
+          name: localizeField(item.name, loc),
+          desc: localizeField(item.desc, loc),
+          image: item.image || ''
+        }));
+      }
+    }catch(e){}
+  }
+  const board = $('#toolsBoard');
+  if(board && board.dataset.fallbackTools){
+    try{
+      const parsed = JSON.parse(board.dataset.fallbackTools);
+      if(Array.isArray(parsed)){
+        return parsed.map(item => ({
+          name: localizeField(item.name, loc),
+          desc: localizeField(item.desc, loc),
+          image: item.image || ''
+        }));
+      }
+    }catch(e){}
+  }
+  return [];
+}
+
 function resolveAssetUrl(path){
   if(!path) return '';
   path = String(path).trim();
@@ -214,6 +253,137 @@ function resolveAssetUrl(path){
 }
 
 buildGal();
+
+/* ===== Grid kotak-kotak kecil halaman Tools ===== */
+const TOOL_TINTS = [
+  'rgba(109, 63, 214, .16)',
+  'rgba(232, 85, 154, .16)',
+  'rgba(245, 198, 72, .18)',
+  'rgba(78, 168, 222, .17)',
+  'rgba(128, 185, 24, .17)',
+];
+
+function renderToolsBoard(){
+  const stage = $('#toolsStage');
+  const board = $('#toolsBoard');
+  if(!board) return;
+
+  const isMobile = window.innerWidth <= 560;
+  const isTablet = window.innerWidth <= 900;
+  const boxSize = isMobile ? 48 : (isTablet ? 58 : 68);
+  const gapSize = isMobile ? 6 : (isTablet ? 8 : 10);
+  const iconSize = isMobile ? 22 : (isTablet ? 26 : 30);
+
+  if(stage){
+    stage.style.cssText = 'min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:32px 16px 96px;box-sizing:border-box';
+  }
+
+  const list = getToolsList();
+  const cols = isMobile ? 5 : (isTablet ? 7 : 9);
+  const rows = isMobile ? 7 : 5;
+  const totalSlots = cols * rows;
+
+  const positions = new Set();
+  const count = list.length;
+  for(let i = 0; i < count; i++){
+    const rowOffset = (i % 2 === 0 ? 1 : rows - 2);
+    const colSpan = Math.max(1, cols - 2);
+    const c = 1 + Math.floor(((i + 0.5) * colSpan) / Math.max(1, count));
+    const r = Math.min(rows - 1, Math.max(0, rowOffset + ((i * 2) % 2)));
+    let idx = r * cols + c;
+    while(positions.has(idx) && positions.size < totalSlots){
+      idx = (idx + 1) % totalSlots;
+    }
+    positions.add(idx);
+  }
+
+  const slotToTool = new Map();
+  const orderedPos = [...positions].sort((a, b) => a - b);
+  list.forEach((tool, i) => {
+    if(orderedPos[i] !== undefined) slotToTool.set(orderedPos[i], tool);
+  });
+
+  board.style.cssText = `display:grid;grid-template-columns:repeat(${cols},${boxSize}px);gap:${gapSize}px;justify-content:center;align-content:center;padding:8px`;
+  board.innerHTML = '';
+
+  for(let slotIdx = 0; slotIdx < totalSlots; slotIdx++){
+    const r = Math.floor(slotIdx / cols);
+    const c = slotIdx % cols;
+    const edgeDist = Math.abs(c - (cols - 1) / 2) / ((cols - 1) / 2) + Math.abs(r - (rows - 1) / 2) / ((rows - 1) / 2);
+
+    const cell = document.createElement('div');
+    cell.className = 'tbox';
+    const baseOpacity = edgeDist > 1.35 ? '0.42' : '1';
+    cell.style.cssText = `width:${boxSize}px;height:${boxSize}px;border-radius:${isMobile ? 12 : 16}px;background:color-mix(in srgb,var(--card) 72%,var(--pill));border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;overflow:hidden;box-sizing:border-box;opacity:${baseOpacity}`;
+
+    const tool = slotToTool.get(slotIdx);
+    if(tool){
+      const tint = TOOL_TINTS[slotIdx % TOOL_TINTS.length];
+      cell.classList.add('has-tool');
+      cell.style.setProperty('--tbox-tint', tint);
+      cell.style.opacity = '1';
+      cell.style.background = `color-mix(in srgb,${tint} 75%,var(--card))`;
+      cell.style.borderColor = 'color-mix(in srgb,var(--link) 24%,var(--line))';
+      cell.style.boxShadow = '0 6px 16px rgba(42,20,80,.08)';
+      cell.tabIndex = 0;
+      cell.setAttribute('title', tool.desc ? `${tool.name} — ${tool.desc}` : tool.name);
+
+      if(tool.image){
+        const im = document.createElement('img');
+        im.src = resolveAssetUrl(tool.image);
+        im.alt = tool.name || '';
+        im.loading = 'eager';
+        im.style.cssText = `width:${iconSize}px;height:${iconSize}px;max-width:${iconSize}px;max-height:${iconSize}px;border-radius:8px;object-fit:cover;display:block;flex:none`;
+        cell.appendChild(im);
+      } else {
+        const mono = document.createElement('span');
+        mono.className = 'tbox-mono';
+        mono.textContent = (tool.name || '?').slice(0, 2);
+        mono.style.cssText = `width:${iconSize}px;height:${iconSize}px;border-radius:8px;background:var(--badge1);color:var(--link);display:grid;place-items:center;font:700 10px/1 var(--sans);flex:none`;
+        cell.appendChild(mono);
+      }
+
+      const cap = document.createElement('span');
+      cap.className = 'tbox-name';
+      cap.textContent = tool.name || '';
+      cap.style.cssText = `font-size:${isMobile ? 8 : 9.5}px;font-weight:600;line-height:1.1;color:var(--fg);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap`;
+      cell.appendChild(cap);
+    }
+
+    board.appendChild(cell);
+  }
+}
+
+function setProjectsFilter(filterKey){
+  const masonry = $('#masonry');
+  const toolsStage = $('#toolsStage');
+  const isTools = filterKey === 'tool';
+
+  $$('#filters button[data-f]').forEach(btn => {
+    btn.classList.toggle('on', btn.dataset.f === filterKey);
+  });
+
+  if(masonry){
+    masonry.hidden = isTools;
+    masonry.style.display = isTools ? 'none' : '';
+  }
+  if(toolsStage){
+    toolsStage.hidden = !isTools;
+    toolsStage.style.display = isTools ? 'flex' : 'none';
+  }
+
+  if(isTools){
+    renderToolsBoard();
+    if($('#projects')) $('#projects').scrollTop = 0;
+  } else {
+    $$('.pc').forEach(p => {
+      if(p.dataset.hidden === '1'){ p.hidden = true; return; }
+      if(filterKey === 'all') p.hidden = (p.dataset.c === 'tool');
+      else p.hidden = (p.dataset.c !== filterKey);
+    });
+    layoutMasonry();
+  }
+}
 
 function collectGalleryTiles(p, T){
   const tiles = [];
@@ -600,6 +770,9 @@ $('#pdProjNext')?.addEventListener('click', e => {
 });
 
 addEventListener('resize', () => {
+  if($('#toolsStage') && !$('#toolsStage').hidden){
+    renderToolsBoard();
+  }
   if(activeProjectIdx !== null && $('#projectModal')?.classList.contains('open')){
     renderProjectPopup(activeProjectIdx, false);
   }
@@ -624,6 +797,7 @@ document.addEventListener('keydown', e => {
 
 function openFront(){
   toggle(false);$('#projects')?.classList.add('open');
+  setProjectsFilter('all');
   syncHomeLock();
   queueMasonry();
   commitState();
@@ -635,19 +809,13 @@ document.addEventListener('click',e=>{
   const po=el.closest('[data-open-project]');
   if(po){e.preventDefault();e.stopPropagation();openProjectModal(po.dataset.openProject);return}
   const g=el.closest('[data-go]');
-  if(g){toggle(false);$('#'+g.dataset.go)?.classList.add('open');syncHomeLock();queueMasonry();commitState();return}
+  if(g){toggle(false);$('#'+g.dataset.go)?.classList.add('open');setProjectsFilter('all');syncHomeLock();queueMasonry();commitState();return}
   const c=el.closest('[data-close]');
   if(c){c.closest('.ov')?.classList.remove('open');syncHomeLock();commitState();return}
   const fb=el.closest('#filters button[data-f]');
   if(fb){
-    $$('#filters button[data-f]').forEach(x=>x.classList.toggle('on',x===fb));
-    const f=fb.dataset.f;
-    $$('.pc').forEach(p=>{
-      if(p.dataset.hidden==='1'){p.hidden=true;return}
-      if(f==='all')p.hidden=(p.dataset.c==='tool');
-      else p.hidden=(p.dataset.c!==f);
-    });
-    layoutMasonry();
+    e.preventDefault();
+    setProjectsFilter(fb.dataset.f);
     return;
   }
   if(el.closest('.front,.ph')){openFront();return}
@@ -699,6 +867,7 @@ document.addEventListener('click',e=>{
 
     $$('#lang a').forEach(a=>a.classList.toggle('on',a.getAttribute('hreflang')===loc));
     if($('#vContact')&&!$('#vContact').hidden&&$('#mtitle'))$('#mtitle').textContent=$('#toContact')?.textContent.trim()||'';
+    if($('#toolsStage') && !$('#toolsStage').hidden)renderToolsBoard();
     if(activeProjectIdx!==null)renderProjectPopup(activeProjectIdx, false);
 
     try{localStorage.setItem('locale',loc)}catch(e){}
@@ -753,6 +922,7 @@ function applyHash(){
   const m = h.match(/^#project-(\d+)$/);
   const want = (m || h === '#projects') ? 'projects' : (h === '#about' ? 'about' : '');
   $$('.ov').forEach(o => o.classList.toggle('open', o.id === want));
+  if(want === 'projects') setProjectsFilter('all');
   if(m) openProjectModal(Number(m[1]), true);
   else closeProjectModal(true);
   toggle(false);

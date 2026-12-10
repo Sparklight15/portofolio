@@ -48,7 +48,7 @@ html.splash-done #home > .loc{animation:homeReveal .68s cubic-bezier(.22,1,.36,1
 .hint svg{margin-top:-6px}.hint{animation:hint 3.2s ease-in-out infinite}.hint path{stroke-dasharray:60;stroke-dashoffset:60;animation:draw 3.2s ease-in-out infinite}
 @keyframes hint{0%{opacity:0;transform:translateY(8px)}15%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-4px)}}
 @keyframes draw{0%,12%{stroke-dashoffset:60}38%,100%{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){#home > *{animation:none!important;filter:none!important;transform:none!important;opacity:1!important}.splash,.splash-star{display:none!important}.hint,.hint path,.menuBtn:hover,.stack,.fsh{animation:none!important;stroke-dashoffset:0}.ph,.brand-item{transition:none!important}.track{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#home > *{animation:none!important;filter:none!important;transform:none!important;opacity:1!important}.splash,.splash-star{display:none!important}.hint,.hint path,.menuBtn:hover,.stack,.fsh{animation:none!important;stroke-dashoffset:0}.ph,.brand-item,.tbox{transition:none!important}.track{animation:none!important}}
 
 /* Tombol Menu + animasi denyut saat hover */
 .menuBtn{position:absolute;top:56px;background:var(--accent);color:var(--on);border:0;border-radius:99px;padding:12px 26px;font-weight:600;font-size:16px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.12);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease}
@@ -152,7 +152,7 @@ html::-webkit-scrollbar,.ov::-webkit-scrollbar{display:none;width:0;height:0}
 #projects{background:var(--bg);color:var(--fg)}
 
 /* Navbar filter halaman semua project: MENGAMBANG di tengah bawah layar (fixed), di atas konten, tidak ikut scroll */
-.filters{position:fixed;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);left:50%;transform:translateX(-50%);display:flex;gap:2px;background:var(--pill);box-shadow:0 0 0 1px var(--line),0 -8px 28px rgba(0,0,0,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:5px;border-radius:16px;z-index:3;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+.filters{position:fixed;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);left:50%;transform:translateX(-50%);display:flex;gap:2px;background:var(--pill);box-shadow:0 0 0 1px var(--line),0 -8px 28px rgba(0,0,0,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:5px;border-radius:16px;z-index:6;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none;width:0;height:0}
 .filters button{border:0;background:none;color:var(--muted);padding:10px 14px;border-radius:12px;font-weight:600;font-size:14px;white-space:nowrap}
 .filters button.on{background:var(--accent);color:var(--on)}
@@ -160,6 +160,19 @@ html::-webkit-scrollbar,.ov::-webkit-scrollbar{display:none;width:0;height:0}
 .filters a.on{background:var(--accent);color:var(--on)}
 .filters .x{margin-left:4px;padding:10px 14px;border-left:1px solid var(--line);border-radius:0 12px 12px 0}
 @media(max-width:520px){.filters{bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}.filters button,.filters a{padding:10px 10px;font-size:13px}}
+
+/* ===== Grid kotak-kotak kecil halaman Tools ===== */
+.tools-stage{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 28px) 20px 92px}
+.tools-board{--tool-box:68px;display:grid;gap:10px;justify-content:center;align-content:center;max-width:100%;overflow-x:auto;padding:8px}
+.tbox{width:var(--tool-box);height:var(--tool-box);border-radius:16px;background:color-mix(in srgb,var(--card) 72%,var(--pill));border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s ease,background-color .2s ease,box-shadow .2s ease}
+.tbox.is-faded{opacity:.42}
+.tbox.has-tool{opacity:1;background:color-mix(in srgb,var(--tbox-tint,var(--badge1)) 75%,var(--card));border-color:color-mix(in srgb,var(--link) 22%,var(--line));box-shadow:0 6px 16px rgba(42,20,80,.07);cursor:default}
+.tbox.has-tool:hover{transform:translateY(-3px) scale(1.04);border-color:var(--accent);box-shadow:0 12px 24px rgba(42,20,80,.14)}
+.tbox.has-tool img{width:30px;height:30px;max-width:30px;max-height:30px;border-radius:8px;object-fit:cover;display:block;flex:none}
+.tbox-mono{width:30px;height:30px;border-radius:8px;background:var(--badge1);color:var(--link);display:grid;place-items:center;font:700 10px/1 var(--sans);flex:none}
+.tbox-name{font-size:9.5px;font-weight:600;line-height:1.1;color:var(--fg);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:900px){.tools-board{--tool-box:58px;gap:8px}.tbox.has-tool img,.tbox-mono{width:26px;height:26px;max-width:26px;max-height:26px}}
+@media(max-width:560px){.tools-board{--tool-box:48px;gap:6px}.tbox{border-radius:12px}.tbox.has-tool img,.tbox-mono{width:22px;height:22px;max-width:22px;max-height:22px;border-radius:6px}.tbox-name{font-size:8px}}
 
 /* ===== Galeri proyek: masonry grid rapi ===== */
 /* Padding bawah disamakan dengan sisi lain (24px) supaya navbar benar-benar mengambang di atas konten, tanpa ruang kosong khusus untuk navbar */
@@ -285,7 +298,7 @@ html::-webkit-scrollbar,.ov::-webkit-scrollbar{display:none;width:0;height:0}
   .pd-pill{padding:0 12px;font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){
-  .pd-backdrop,.pd-shade,.pd-step,.pd-pill,.pd-tile,.pd-popup,.pd-info,.pd-gallery,.pd-meta-btn,.pd-meta-tools-label{animation:none!important;transition:none!important}
+  .pd-backdrop,.pd-shade,.pd-step,.pd-pill,.pd-tile,.pd-popup,.pd-info,.pd-gallery,.pd-meta-btn,.pd-meta-tools-label,.tbox{animation:none!important;transition:none!important}
 }
 
 #about{background:var(--bg)}
