@@ -140,11 +140,7 @@ const PD_TEXT = {
   en: {
     openProject: 'Open project',
     back: 'Back',
-    place: 'Place / Client',
-    time: 'Time',
-    role: 'Role',
-    tools: 'Tools',
-    link: 'Link',
+    tools: 'tools:',
     projectLink: 'Project Link',
     mediaUnit: 'media',
     emptyGallery: 'No gallery preview yet'
@@ -152,11 +148,7 @@ const PD_TEXT = {
   id: {
     openProject: 'Buka project',
     back: 'Kembali',
-    place: 'Tempat / Klien',
-    time: 'Waktu',
-    role: 'Peran',
-    tools: 'Alat',
-    link: 'Link',
+    tools: 'tools:',
     projectLink: 'Link Project',
     mediaUnit: 'media',
     emptyGallery: 'Belum ada media galeri'
@@ -185,11 +177,11 @@ function getToolsLabel(loc, T){
   if(i18nEl){
     try{
       const dict = JSON.parse(i18nEl.textContent);
-      const fromUi = dict?.[loc]?.ui?.tools_label || dict?.[loc]?.ui?.tools;
+      const fromUi = dict?.[loc]?.ui?.tools_label;
       if(typeof fromUi === 'string' && fromUi.trim()) return fromUi.trim();
     }catch(e){}
   }
-  return loc === 'id' ? 'Alat' : (T?.tools || 'Tools');
+  return T?.tools || 'tools:';
 }
 
 function getProjectsList(){
@@ -210,18 +202,9 @@ function getProjectsList(){
   return [];
 }
 
-/*
-  FIX GitHub Pages:
-  Dulu fungsi ini selalu menambah "/" di depan path, sehingga di
-  sparklight15.github.io/portofolio/ gambar dicari ke /assets/... (404).
-  Sekarang path di-resolve relatif ke folder halaman (document.baseURI),
-  jadi otomatis jadi /portofolio/assets/... di GitHub Pages,
-  dan tetap benar di localhost atau domain sendiri.
-*/
 function resolveAssetUrl(path){
   if(!path) return '';
   path = String(path).trim();
-  // URL absolut / data / blob / mailto / tel / anchor dibiarkan apa adanya
   if(/^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(path)) return path;
   try{
     return new URL(path.replace(/^\/+/, ''), document.baseURI).href;
@@ -407,6 +390,99 @@ function renderTitleWithAccent(el, text){
   }
 }
 
+/* Ringkasan project rata tengah (pengganti tabel):
+   [logo] TEMPAT
+   Peran
+   Tanggal
+   tools: [tag]
+   Tombol link (pink) */
+function buildProjectMeta(p, loc, T, links){
+  const meta = document.createElement('div');
+  meta.className = 'pd-meta';
+
+  if(p.client || p.logo){
+    const place = document.createElement('div');
+    place.className = 'pd-meta-place';
+
+    if(p.logo){
+      const logo = document.createElement('img');
+      logo.className = 'pd-meta-logo' + (p.logo_dark ? ' logo-light' : '');
+      logo.src = resolveAssetUrl(p.logo);
+      logo.alt = '';
+      place.appendChild(logo);
+
+      if(p.logo_dark){
+        const logoDark = document.createElement('img');
+        logoDark.className = 'pd-meta-logo logo-dark';
+        logoDark.src = resolveAssetUrl(p.logo_dark);
+        logoDark.alt = '';
+        place.appendChild(logoDark);
+      }
+    }
+
+    if(p.client){
+      const name = document.createElement('span');
+      name.className = 'pd-meta-name';
+      name.textContent = p.client;
+      place.appendChild(name);
+    }
+    meta.appendChild(place);
+  }
+
+  if(p.role){
+    const role = document.createElement('p');
+    role.className = 'pd-meta-role';
+    role.textContent = p.role;
+    meta.appendChild(role);
+  }
+
+  const timeText = p.time || p.year || '';
+  if(timeText){
+    const date = document.createElement('p');
+    date.className = 'pd-meta-date';
+    date.textContent = timeText;
+    meta.appendChild(date);
+  }
+
+  if(Array.isArray(p.tools) && p.tools.length){
+    const toolsRow = document.createElement('div');
+    toolsRow.className = 'pd-meta-tools-row';
+
+    const label = document.createElement('span');
+    label.className = 'pd-meta-tools-label';
+    label.textContent = getToolsLabel(loc, T);
+    toolsRow.appendChild(label);
+
+    const tools = document.createElement('ul');
+    tools.className = 'pd-meta-tools';
+    p.tools.forEach(name => {
+      const li = document.createElement('li');
+      li.className = 'pd-meta-tool';
+      li.textContent = name;
+      tools.appendChild(li);
+    });
+    toolsRow.appendChild(tools);
+    meta.appendChild(toolsRow);
+  }
+
+  if(links.length){
+    const linkBox = document.createElement('div');
+    linkBox.className = 'pd-meta-links';
+    links.forEach(lk => {
+      const a = document.createElement('a');
+      a.className = 'pd-meta-btn';
+      a.href = resolveAssetUrl(lk.url);
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = lk.label || T.projectLink;
+      linkBox.appendChild(a);
+    });
+    meta.appendChild(linkBox);
+  }
+
+  return meta;
+}
+
 function renderProjectPopup(idx, animateSwap = false){
   const list = getProjectsList();
   if(!list.length) return;
@@ -452,44 +528,8 @@ function renderProjectPopup(idx, animateSwap = false){
       bottom.appendChild(desc);
     }
 
-    const dl = document.createElement('dl');
-    dl.className = 'pd-meta';
-
-    const addRow = (dtText, ddContent) => {
-      if(!ddContent) return;
-      const row = document.createElement('div');
-      const dt = document.createElement('dt');
-      dt.textContent = dtText;
-      const dd = document.createElement('dd');
-      if(typeof ddContent === 'string'){
-        dd.textContent = ddContent;
-      } else {
-        dd.appendChild(ddContent);
-      }
-      row.append(dt, dd);
-      dl.appendChild(row);
-    };
-
-    addRow(p.place_label || T.place, p.client || '');
-    addRow(T.time, p.time || p.year || '');
-    addRow(T.role, p.role || '');
-    addRow(getToolsLabel(loc, T), Array.isArray(p.tools) && p.tools.length ? p.tools.join(', ') : '');
-
-    if(links.length){
-      const linkBox = document.createElement('span');
-      links.forEach((lk, i) => {
-        if(i > 0) linkBox.appendChild(document.createTextNode(' · '));
-        const a = document.createElement('a');
-        a.href = resolveAssetUrl(lk.url);
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.textContent = lk.label || T.projectLink;
-        linkBox.appendChild(a);
-      });
-      addRow(T.link, linkBox);
-    }
-
-    if(dl.children.length) bottom.appendChild(dl);
+    const meta = buildProjectMeta(p, loc, T, links);
+    if(meta.children.length) bottom.appendChild(meta);
   }
 
   const prevProj = $('#pdProjPrev');

@@ -67,16 +67,9 @@
     <div class="pd-bg-mesh" aria-hidden="true"></div>
     <div class="pd-shade" aria-hidden="true"></div>
 
-    {{-- Navbar tetap di atas layar (fixed), tidak ikut scroll. Sengaja di luar .pd-popup karena popup memakai backdrop-filter. --}}
+    {{-- Navbar mengambang di bawah layar (fixed), tidak ikut scroll. Sengaja di luar .pd-popup karena popup memakai backdrop-filter. --}}
+    {{-- Urutan: ‹ Buka project › | ‹ Kembali --}}
     <nav class="pd-nav" aria-label="Project actions">
-        <button class="pd-pill pd-close" id="pdClose" type="button">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 2L4 7l5 5" />
-            </svg>
-            <span id="pdBackLabel">Back</span>
-        </button>
-
         <div class="pd-group">
             <button type="button" class="pd-step" id="pdProjPrev" aria-label="Previous project">
                 <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor"
@@ -92,6 +85,14 @@
                 </svg>
             </button>
         </div>
+
+        <button class="pd-pill pd-close" id="pdClose" type="button">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 2L4 7l5 5" />
+            </svg>
+            <span id="pdBackLabel">Back</span>
+        </button>
     </nav>
 
     <div class="pd-stage">
@@ -101,7 +102,7 @@
                     <h1 class="pd-title" id="pdTitle"></h1>
                 </div>
 
-                <div class="pd-bottom" id="pdBottom"></div>
+                <div class="pd-bottom" id="pdBottom" data-tools-label="{{ $ui['tools_label'] ?? 'tools:' }}"></div>
             </section>
 
             <section class="pd-gallery" aria-label="Project gallery">

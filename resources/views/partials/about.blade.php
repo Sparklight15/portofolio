@@ -2,9 +2,9 @@
     <div class="vl l"></div>
     <div class="vl r"></div>
     <nav class="filters" aria-label="About navigation">
-        <button data-close>‹ <span data-i18n="ui.back">{{ $ui['back'] }}</span></button>
         <a class="on" href="{{ asset($profile['cv']) }}" target="_blank" rel="noopener"
             data-i18n="ui.download_cv">{{ $ui['download_cv'] }}</a>
+        <button class="x" data-close>‹ <span data-i18n="ui.back">{{ $ui['back'] }}</span></button>
     </nav>
     <div class="wrap">
         <div class="story">

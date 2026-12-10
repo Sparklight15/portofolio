@@ -37,7 +37,7 @@ return [
         'solution' => ['en' => 'Solution', 'id' => 'Solusi'],
         'result' => ['en' => 'Result', 'id' => 'Hasil'],
         'client_label' => ['en' => 'Client', 'id' => 'Tempat / Klien'],
-        'tools_label' => ['en' => 'Tools', 'id' => 'Alat'],
+        'tools_label' => ['en' => 'tools:', 'id' => 'tools:'],
         'links_label' => 'Links',
         'screens_label' => 'Gallery',
         'watch_demo' => ['en' => 'Watch the demo!', 'id' => 'Tonton demo-nya!'],
@@ -108,6 +108,8 @@ return [
     ],
 
     // Daftar Proyek
+    // Ringkasan di halaman detail (rata tengah) membaca: logo/logo_dark + client, role, time, tools, links.
+    // 'logo' dan 'logo_dark' boleh dihapus kalau project tidak punya logo.
     'projects' => [
         [
             'cat' => 'uiux',
@@ -121,23 +123,24 @@ return [
             ],
             'place_label' => ['en' => 'Place', 'id' => 'Tempat'],
             'client' => 'RSUD Bandung Kiwari',
-            'time' => ['en' => 'October 2025', 'id' => 'Oktober 2025'],
+            'logo' => 'assets/about/rsud-bandung-kiwari.png',
+            'logo_dark' => 'assets/about/rsud-bandung-kiwari-white.png',
+            'time' => ['en' => '01 October – 31 October 2025', 'id' => '01 Oktober – 31 Oktober 2025'],
             'year' => 'Oct 2025',
-            'role' => 'UI/UX Designer',
+            'role' => 'UI/UX Designer Internship',
             'ratio' => '4/3',
             'grad' => 0,
             'tag' => 'UI/UX',
             'image' => 'assets/projects/thumb-redesain.jpeg',
-            // Ganti dengan URL Figma asli milikmu bila sudah siap
-            'figma_url' => 'https://www.figma.com',
-            'url' => 'https://www.figma.com',
+            'figma_url' => 'https://www.figma.com/design/jocFHWuxgA2ugR8A5RlLC9/canvas?node-id=0-1&p=f&t=W749295ZKVakw3bF-0',
+            'url' => 'https://www.figma.com/design/jocFHWuxgA2ugR8A5RlLC9/canvas?node-id=0-1&p=f&t=W749295ZKVakw3bF-0',
             'video' => null,
             'hide_video' => true,
             'tools' => ['Figma'],
             'links' => [
                 [
                     'label' => ['en' => 'Project Link', 'id' => 'Link Project'],
-                    'url' => 'https://drive.google.com/file/d/15VT3jKdpfe5GK3xjwFtKhiqKbbvCG5We/view?usp=drive_link',
+                    'url' => 'https://drive.google.com/file/d/15VT3jKdpfe5GK3xjwFtKhiqKbbvCG5We/view?usp=sharing',
                 ],
             ],
             'screens' => [
@@ -190,8 +193,8 @@ return [
                 'id' => 'Jobtracker * Website',
             ],
             'sub' => [
-                'en' => 'Helps job seekers track active applications in one place without manually copying data into spreadsheets.',
-                'id' => 'Membantu pencari kerja memantau lamaran aktif tanpa repot menyalin data satu per satu ke sheet.',
+                'en' => 'Helps organize job application history in one place, complete with a tracking dashboard to monitor application progress.',
+                'id' => 'Membantu merapikan riwayat lamaran kerja dalam satu tempat, dilengkapi dashboard tracking untuk memantau perkembangan lamaran.',
             ],
             'place_label' => ['en' => 'Project', 'id' => 'Proyek'],
             'client' => ['en' => 'Personal Productivity Application', 'id' => 'Aplikasi Produktivitas Pribadi'],
