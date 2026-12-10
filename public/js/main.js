@@ -120,32 +120,76 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(queueMasonry);
   fall.onfinish=finish;
 })();
 
+/* ===== Lightbox Foto + Sinkronisasi Tombol Back HP ===== */
 const lb=document.createElement('div');
-lb.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:24px;overflow:auto';
-lb.innerHTML='<img alt="" style="max-width:92vw;max-height:90vh;border-radius:16px;object-fit:contain">';
+lb.id='photoLightbox';
+lb.setAttribute('role','dialog');
+lb.setAttribute('aria-modal','true');
+lb.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:9999;cursor:zoom-out;padding:24px;overflow:auto;touch-action:manipulation';
+lb.innerHTML='<img alt="" style="max-width:92vw;max-height:90vh;border-radius:16px;object-fit:contain;pointer-events:none">';
 
-let ignoreNextLbPop = false;
-function isLightboxOpen(){ return lb.style.display === 'flex'; }
+let lbPushed = false;
+let lbClosingFromPop = false;
+
+function isLightboxOpen(){
+  return lb.style.display === 'flex';
+}
+
+function hideLightboxDom(){
+  lb.style.display = 'none';
+  lb.firstChild.removeAttribute('src');
+  lbPushed = false;
+}
+
 function openLightbox(src){
   if(!src) return;
   lb.firstChild.src = src;
   lb.style.display = 'flex';
+  lbPushed = false;
   try{
-    const baseState = (history.state && typeof history.state === 'object') ? history.state : {};
-    history.pushState({ ...baseState, lb: 1 }, '', location.href);
-  }catch(e){}
-}
-function closeLightbox(fromPopstate = false){
-  if(!isLightboxOpen()) return;
-  lb.style.display = 'none';
-  lb.firstChild.src = '';
-  if(!fromPopstate && history.state && history.state.lb){
-    ignoreNextLbPop = true;
-    try{ history.back(); }catch(e){ ignoreNextLbPop = false; }
+    const marker = '#lb';
+    const baseUrl = location.href.split('#')[0] + (location.hash || '') + marker;
+    history.pushState({ ...(history.state || {}), _lb: 1 }, '', baseUrl);
+    lbPushed = true;
+  }catch(e){
+    lbPushed = false;
   }
 }
-lb.onclick=()=>closeLightbox(false);
+
+function closeLightbox(fromPopstate = false){
+  if(!isLightboxOpen()) return;
+  const hadPush = lbPushed;
+  hideLightboxDom();
+  if(!fromPopstate && hadPush){
+    lbClosingFromPop = true;
+    try{
+      history.back();
+    }catch(e){
+      lbClosingFromPop = false;
+    }
+    setTimeout(() => { lbClosingFromPop = false; }, 250);
+  }
+}
+
+lb.addEventListener('click', e => {
+  e.preventDefault();
+  e.stopPropagation();
+  closeLightbox(false);
+});
 document.body.append(lb);
+
+/* Tangkap tombol Back HP/browser di fase paling awal saat lightbox sedang terbuka */
+addEventListener('popstate', e => {
+  if(lbClosingFromPop){
+    lbClosingFromPop = false;
+    e.stopImmediatePropagation();
+    return;
+  }
+  if(isLightboxOpen()){
+    hideLightboxDom();
+    e.stopImmediatePropagation();
+  }
+}, true);
 
 function buildGal(){
   $$('#about .row').forEach(r=>{
@@ -154,7 +198,14 @@ function buildGal(){
     if(!ph.length)return;
     const g=document.createElement('div');g.className='gal';
     ph.forEach(s=>{const f=document.createElement('figure');f.className='frame';const im=new Image();im.src=s;im.alt='Documentation photo';f.appendChild(im);g.appendChild(f)});
-    g.onclick=e=>{if(e.target.tagName==='IMG'){openLightbox(e.target.src)}};
+    g.addEventListener('click',e=>{
+      const img = e.target && e.target.closest ? e.target.closest('img') : (e.target && e.target.tagName === 'IMG' ? e.target : null);
+      if(img){
+        e.preventDefault();
+        e.stopPropagation();
+        openLightbox(img.currentSrc || img.src);
+      }
+    });
     r.querySelector('div')?.append(g);
   });
 }
@@ -358,7 +409,7 @@ function renderToolsBoard(){
         im.src = resolveAssetUrl(tool.image);
         im.alt = tool.name || '';
         im.loading = 'eager';
-        im.style.cssText = `width:${iconSize}px;height:${iconSize}px;max-width:${iconSize}px;max-height:${iconSize}px;border-radius:8px;object-fit:cover;display:block;flex:none`;
+        im.style.cssText = `width:${iconSize}px;height:${iconSize}px;max-width:${iconSize}px;max-height:${iconSize}px;border-radius:8px;object-fit:contain;display:block;flex:none`;
         cell.appendChild(im);
       } else {
         const mono = document.createElement('span');
@@ -546,8 +597,9 @@ function renderBentoGrid(items, T){
       im.style.width = '100%';
       im.addEventListener('load', () => packPuzzleRows(bento));
       im.addEventListener('click', ev => {
+        ev.preventDefault();
         ev.stopPropagation();
-        openLightbox(src);
+        openLightbox(im.currentSrc || src);
       });
       tile.appendChild(im);
     } else {
@@ -763,7 +815,7 @@ function openProjectModal(idx, skipCommit){
 function closeProjectModal(skipCommit){
   const modal = $('#projectModal');
   if(!modal) return;
-  closeLightbox(true);
+  hideLightboxDom();
   modal.classList.remove('open', 'is-swapping');
   modal.setAttribute('aria-hidden', 'true');
   activeProjectIdx = null;
@@ -830,6 +882,7 @@ function openFront(){
 }
 
 document.addEventListener('click',e=>{
+  if(isLightboxOpen()) return;
   const el = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
   if(!el || !el.closest)return;
   const po=el.closest('[data-open-project]');
@@ -837,7 +890,7 @@ document.addEventListener('click',e=>{
   const g=el.closest('[data-go]');
   if(g){toggle(false);$('#'+g.dataset.go)?.classList.add('open');setProjectsFilter('all');syncHomeLock();queueMasonry();commitState();return}
   const c=el.closest('[data-close]');
-  if(c){closeLightbox(true);c.closest('.ov')?.classList.remove('open');syncHomeLock();commitState();return}
+  if(c){hideLightboxDom();c.closest('.ov')?.classList.remove('open');syncHomeLock();commitState();return}
   const fb=el.closest('#filters button[data-f]');
   if(fb){
     e.preventDefault();
@@ -944,17 +997,9 @@ function commitState(replace){
 }
 
 function applyHash(){
-  if(ignoreNextLbPop){
-    ignoreNextLbPop = false;
-    return;
-  }
-  if(isLightboxOpen()){
-    closeLightbox(true);
-    return;
-  }
-  const h = location.hash;
-  const m = h.match(/^#project-(\d+)$/);
-  const want = (m || h === '#projects') ? 'projects' : (h === '#about' ? 'about' : '');
+  const cleanHash = location.hash.replace(/#lb$/, '');
+  const m = cleanHash.match(/^#project-(\d+)$/);
+  const want = (m || cleanHash === '#projects') ? 'projects' : (cleanHash === '#about' ? 'about' : '');
   $$('.ov').forEach(o => o.classList.toggle('open', o.id === want));
   if(want === 'projects') setProjectsFilter('all');
   if(m) openProjectModal(Number(m[1]), true);
@@ -973,7 +1018,7 @@ const scrollKey = () => 'scroll:' + currentHash();
 
 (function restoreState(){
   const root = document.documentElement;
-  const hasState = /^#(projects|about|project-\d+)$/.test(location.hash);
+  const hasState = /^#(projects|about|project-\d+)(#lb)?$/.test(location.hash);
 
   if(hasState){
     applyHash();
@@ -988,6 +1033,10 @@ const scrollKey = () => 'scroll:' + currentHash();
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('no-anim')));
 
   addEventListener('popstate', applyHash);
+  addEventListener('hashchange', () => {
+    if(isLightboxOpen() && location.hash.endsWith('#lb')) return;
+    applyHash();
+  });
 
   let timer;
   ['projects','about'].forEach(id => {
